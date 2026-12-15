@@ -19,7 +19,7 @@
 	<div class="center">
 		<img class="logo" src="{{ aig_image('aig_logo_round.png') }}" alt="AIG"><br>
 		<img class="names" src="{{ aig_image('aig_name_block.png') }}" alt="Adama Investment Group">
-		<div class="small">{{ c.city }} · {{ c.phone }}{% if company.tax_id %} · TIN {{ company.tax_id }}{% endif %}</div>
+		<div class="small">{{ c.city }} · {{ c.phone }} · TIN {{ aig_tin(doc.company) }}</div>
 	</div>
 	<div class="rule"></div>
 	<div class="center t">{{ "REFUND" if doc.is_return else "CASH SALES RECEIPT" }}</div>

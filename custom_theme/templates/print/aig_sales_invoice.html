@@ -22,7 +22,7 @@
 			("Due date", frappe.utils.formatdate(doc.due_date) if doc.due_date and not doc.is_pos else None),
 			("Customer PO", doc.po_no),
 			("Business unit", unit),
-			("Seller TIN", company.tax_id),
+			("Seller TIN", aig_tin(doc.company)),
 		]) }}
 		<div style="margin-top: 1.5mm; text-align: right;">
 		{% if doc.docstatus == 2 %}<span class="aig-status void">CANCELLED</span>

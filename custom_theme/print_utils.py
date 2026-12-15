@@ -10,6 +10,7 @@ AIG_CONTACT = {
 	"phone": "+251-949200075",
 	"email": "info@aig.org.et",
 	"web": "www.aig.org.et",
+	"tin": "0089662663",
 }
 
 
@@ -32,6 +33,15 @@ def aig_image(name: str) -> str:
 
 def aig_contact() -> dict:
 	return AIG_CONTACT
+
+
+def aig_tin(company: str | None = None) -> str:
+	"""AIG's TIN: the Company record's Tax ID when set, else the registered AIG TIN."""
+	if company:
+		tax_id = frappe.db.get_value("Company", company, "tax_id")
+		if tax_id:
+			return tax_id
+	return AIG_CONTACT["tin"]
 
 
 def aig_in_words(amount, currency=None) -> str:

@@ -16,7 +16,7 @@
 			("Quotation no.", doc.name),
 			("Date", frappe.utils.formatdate(doc.transaction_date)),
 			("Valid until", frappe.utils.formatdate(doc.valid_till) if doc.valid_till else None),
-			("Seller TIN", company.tax_id),
+			("Seller TIN", aig_tin(doc.company)),
 		]) }}
 	</td>
 </tr></table>

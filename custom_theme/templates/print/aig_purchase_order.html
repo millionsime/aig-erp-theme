@@ -17,7 +17,7 @@
 			("Order date", frappe.utils.formatdate(doc.transaction_date)),
 			("Deliver by", frappe.utils.formatdate(doc.schedule_date) if doc.schedule_date else None),
 			("Deliver to", doc.set_warehouse.split(" - ")[0] if doc.set_warehouse else None),
-			("Buyer TIN", company.tax_id),
+			("Buyer TIN", aig_tin(doc.company)),
 		]) }}
 	</td>
 </tr></table>
