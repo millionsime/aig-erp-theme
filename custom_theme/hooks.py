@@ -185,6 +185,14 @@ fixtures = [
 # ----------
 
 # add methods and filters to jinja environment
+jinja = {
+	"methods": [
+		"custom_theme.print_utils.aig_image",
+		"custom_theme.print_utils.aig_contact",
+		"custom_theme.print_utils.aig_in_words",
+		"custom_theme.print_utils.aig_company_bank",
+	],
+}
 # jinja = {
 # 	"methods": "custom_theme.utils.jinja_methods",
 # 	"filters": "custom_theme.utils.jinja_filters"
