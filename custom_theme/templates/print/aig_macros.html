@@ -52,6 +52,8 @@
 	.aig-foot table { width: 100%; border-collapse: collapse; }
 	.aig-foot td { color: #fff; }
 	.aig-foot .g { color: #D3AA4D; font-weight: bold; }
+	.aig-foot .page:not(:empty)::before { content: "Page "; }
+	.aig-foot .topage:not(:empty)::before { content: " of "; }
 	.aig-status { display: inline-block; padding: 0.6mm 2.5mm; border-radius: 3mm; font-size: 7.5pt; font-weight: bold; letter-spacing: 0.5px; }
 	.aig-status.paid { background: #e3efe8; color: #1f6b46; } .aig-status.due { background: #fbf0d6; color: #7a5a0e; }
 	.aig-status.void { background: #f6e1de; color: #8f2f22; }
@@ -72,16 +74,14 @@
 {%- endmacro %}
 
 {% macro footer() -%}
+{#- One footer for both: in the browser it sits under the document; in the PDF, ERPNext
+    lifts #footer-html to the bottom of every page and fills .page / .topage. The words
+    "Page" and "of" come from CSS only when the numbers are there, so the browser shows none. -#}
 {% set c = aig_contact() %}
-<div id="footer-html" class="visible-pdf">
+<div id="footer-html" style="margin-top: 8mm;">
 	<div class="aig-foot"><table><tr>
 		<td>{{ c.city }} &nbsp;·&nbsp; {{ c.phone }} &nbsp;·&nbsp; {{ c.email }} &nbsp;·&nbsp; <span class="g">{{ c.web }}</span></td>
-		<td style="text-align: right; width: 30mm;">Page <span class="page"></span> of <span class="topage"></span></td>
-	</tr></table></div>
-</div>
-<div class="hidden-pdf" style="margin-top: 8mm;">
-	<div class="aig-foot"><table><tr>
-		<td>{{ c.city }} &nbsp;·&nbsp; {{ c.phone }} &nbsp;·&nbsp; {{ c.email }} &nbsp;·&nbsp; <span class="g">{{ c.web }}</span></td>
+		<td style="text-align: right; width: 30mm;"><span class="page"></span><span class="topage"></span></td>
 	</tr></table></div>
 </div>
 {%- endmacro %}
