@@ -1,0 +1,283 @@
+{
+ "actions": [],
+ "allow_import": 1,
+ "allow_rename": 1,
+ "autoname": "format:SFNAV-{#####}",
+ "creation": "2026-12-25 06:00:00.000000",
+ "default_view": "Tree",
+ "description": "Hierarchical, role-based navigation items for the SF Theme SaaS Sidebar. Supports unlimited nesting depth.",
+ "doctype": "DocType",
+ "document_type": "Setup",
+ "engine": "InnoDB",
+ "field_order": [
+  "section_general",
+  "label",
+  "item_type",
+  "parent_sf_sidebar_item",
+  "is_group",
+  "column_break_general",
+  "icon",
+  "sort_order",
+  "badge",
+  "enabled",
+  "default_open",
+  "section_navigation",
+  "link_type",
+  "link_to",
+  "column_break_navigation",
+  "doc_view",
+  "url",
+  "open_in_new_tab",
+  "section_access",
+  "enforce_target_permission",
+  "allowed_roles",
+  "allowed_users",
+  "section_tree_meta",
+  "lft",
+  "rgt",
+  "old_parent"
+ ],
+ "fields": [
+  {
+   "fieldname": "section_general",
+   "fieldtype": "Section Break",
+   "label": "Navigation Item"
+  },
+  {
+   "bold": 1,
+   "fieldname": "label",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Label",
+   "reqd": 1
+  },
+  {
+   "default": "Link",
+   "description": "Group renders as a section heading (like shadcn SidebarGroup). Link renders as a navigable row or collapsible nested submenu. Divider renders a horizontal separator.",
+   "fieldname": "item_type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Item Type",
+   "options": "Link\nGroup\nDivider",
+   "reqd": 1
+  },
+  {
+   "fieldname": "parent_sf_sidebar_item",
+   "fieldtype": "Link",
+   "ignore_user_permissions": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Parent Item",
+   "options": "SF Sidebar Item"
+  },
+  {
+   "default": "0",
+   "description": "Enable to allow nesting child items underneath this item to any depth.",
+   "fieldname": "is_group",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "label": "Is Group (Has Children)"
+  },
+  {
+   "fieldname": "column_break_general",
+   "fieldtype": "Column Break"
+  },
+  {
+   "depends_on": "eval:doc.item_type != 'Divider'",
+   "description": "Select any Frappe-supported icon from the icon picker.",
+   "fieldname": "icon",
+   "fieldtype": "Icon",
+   "in_list_view": 1,
+   "label": "Icon"
+  },
+  {
+   "default": "0",
+   "description": "Lower numbers appear first among sibling items.",
+   "fieldname": "sort_order",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Sort Order"
+  },
+  {
+   "depends_on": "eval:doc.item_type == 'Link'",
+   "description": "Optional short pill badge shown on the right (e.g. New, Beta, Pro).",
+   "fieldname": "badge",
+   "fieldtype": "Data",
+   "label": "Badge"
+  },
+  {
+   "default": "1",
+   "fieldname": "enabled",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "label": "Enabled"
+  },
+  {
+   "default": "0",
+   "depends_on": "eval:doc.is_group == 1",
+   "description": "Automatically expand this group/submenu by default.",
+   "fieldname": "default_open",
+   "fieldtype": "Check",
+   "label": "Expanded by Default"
+  },
+  {
+   "depends_on": "eval:doc.item_type == 'Link'",
+   "fieldname": "section_navigation",
+   "fieldtype": "Section Break",
+   "label": "Destination & Routing"
+  },
+  {
+   "default": "DocType",
+   "depends_on": "eval:doc.item_type == 'Link'",
+   "fieldname": "link_type",
+   "fieldtype": "Select",
+   "in_standard_filter": 1,
+   "label": "Link Type",
+   "options": "DocType\nWorkspace\nPage\nReport\nDashboard\nExternal Link\nURL\nNone"
+  },
+  {
+   "depends_on": "eval:doc.item_type == 'Link' && ['DocType', 'Workspace', 'Page', 'Report', 'Dashboard'].includes(doc.link_type)",
+   "fieldname": "link_to",
+   "fieldtype": "Dynamic Link",
+   "in_list_view": 1,
+   "label": "Link To",
+   "options": "link_type"
+  },
+  {
+   "fieldname": "column_break_navigation",
+   "fieldtype": "Column Break"
+  },
+  {
+   "depends_on": "eval:doc.item_type == 'Link' && doc.link_type == 'DocType'",
+   "fieldname": "doc_view",
+   "fieldtype": "Select",
+   "label": "DocType View",
+   "options": "\nList\nTree\nReport Builder\nDashboard\nNew\nCalendar\nKanban"
+  },
+  {
+   "depends_on": "eval:doc.item_type == 'Link' && ['URL', 'External Link'].includes(doc.link_type)",
+   "description": "Internal Desk path (e.g. /app/sales-order) or external https:// URL.",
+   "fieldname": "url",
+   "fieldtype": "Data",
+   "label": "URL"
+  },
+  {
+   "default": "0",
+   "depends_on": "eval:doc.item_type == 'Link' && doc.link_type != 'None'",
+   "description": "Unchecked (default): opens within the current page. Checked: opens in a new browser tab.",
+   "fieldname": "open_in_new_tab",
+   "fieldtype": "Check",
+   "label": "Open in New Tab"
+  },
+  {
+   "description": "Only users matching Allowed Roles or Allowed Users can view and use this item (and its subtree). If both tables are empty, access follows target Frappe permissions (or visible to Desk users for folders/URLs; empty folders are automatically hidden).",
+   "fieldname": "section_access",
+   "fieldtype": "Section Break",
+   "label": "Role & User Access Control"
+  },
+  {
+   "default": "1",
+   "depends_on": "eval:doc.item_type == 'Link' && ['DocType', 'Page', 'Report', 'Dashboard', 'Workspace'].includes(doc.link_type)",
+   "description": "Also verify Frappe's built-in read permission for the linked DocType/Page/Report/Workspace.",
+   "fieldname": "enforce_target_permission",
+   "fieldtype": "Check",
+   "label": "Enforce Frappe Target Permission"
+  },
+  {
+   "fieldname": "allowed_roles",
+   "fieldtype": "Table",
+   "label": "Allowed Roles",
+   "options": "SF Sidebar Item Role"
+  },
+  {
+   "fieldname": "allowed_users",
+   "fieldtype": "Table",
+   "label": "Allowed Users",
+   "options": "SF Sidebar Item User"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "section_tree_meta",
+   "fieldtype": "Section Break",
+   "hidden": 1,
+   "label": "Tree Metadata"
+  },
+  {
+   "fieldname": "lft",
+   "fieldtype": "Int",
+   "hidden": 1,
+   "label": "lft",
+   "no_copy": 1,
+   "print_hide": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "rgt",
+   "fieldtype": "Int",
+   "hidden": 1,
+   "label": "rgt",
+   "no_copy": 1,
+   "print_hide": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "old_parent",
+   "fieldtype": "Link",
+   "hidden": 1,
+   "ignore_user_permissions": 1,
+   "label": "old_parent",
+   "no_copy": 1,
+   "options": "SF Sidebar Item",
+   "print_hide": 1,
+   "report_hide": 1
+  }
+ ],
+ "icon": "panel-left",
+ "index_web_pages_for_search": 0,
+ "is_tree": 1,
+ "links": [],
+ "modified": "2026-12-25 07:40:00.000000",
+ "modified_by": "Administrator",
+ "module": "AIG Custom Theme",
+ "name": "SF Sidebar Item",
+ "naming_rule": "Expression",
+ "nsm_parent_field": "parent_sf_sidebar_item",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "import": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "import": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Workspace Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "search_fields": "label,item_type,link_type,link_to",
+ "show_title_field_in_link": 1,
+ "sort_field": "sort_order",
+ "sort_order": "ASC",
+ "states": [],
+ "title_field": "label",
+ "track_changes": 1
+}
