@@ -30,34 +30,6 @@
    }
   ],
   "allowed_users": [],
-  "badge": "",
-  "default_open": 1,
-  "doc_view": null,
-  "docstatus": 0,
-  "doctype": "SF Sidebar Item",
-  "enabled": 1,
-  "enforce_target_permission": 1,
-  "icon": "panel-left",
-  "is_group": 1,
-  "item_type": "Link",
-  "label": "Navigation & Theme",
-  "link_to": null,
-  "link_type": "None",
-  "modified": "2026-12-25 09:33:08.270776",
-  "name": "SFNAV-00066",
-  "old_parent": "",
-  "open_in_new_tab": 0,
-  "parent_sf_sidebar_item": null,
-  "sort_order": 70,
-  "url": null
- },
- {
-  "allowed_roles": [
-   {
-    "role": "System Manager"
-   }
-  ],
-  "allowed_users": [],
   "badge": "Tree",
   "default_open": 0,
   "doc_view": "Tree",
@@ -124,43 +96,15 @@
   "icon": "sliders-horizontal",
   "is_group": 0,
   "item_type": "Link",
-  "label": "Sidebar Settings",
+  "label": "Settings",
   "link_to": "SF Sidebar Settings",
   "link_type": "DocType",
-  "modified": "2026-12-25 09:33:08.288771",
+  "modified": "2026-12-25 18:41:29.583981",
   "name": "SFNAV-00069",
   "old_parent": "SFNAV-00066",
   "open_in_new_tab": 0,
   "parent_sf_sidebar_item": "SFNAV-00066",
   "sort_order": 30,
-  "url": null
- },
- {
-  "allowed_roles": [
-   {
-    "role": "System Manager"
-   }
-  ],
-  "allowed_users": [],
-  "badge": "",
-  "default_open": 0,
-  "doc_view": null,
-  "docstatus": 0,
-  "doctype": "SF Sidebar Item",
-  "enabled": 1,
-  "enforce_target_permission": 1,
-  "icon": "shield",
-  "is_group": 1,
-  "item_type": "Link",
-  "label": "Users & Security",
-  "link_to": null,
-  "link_type": "None",
-  "modified": "2026-12-25 09:33:08.295429",
-  "name": "SFNAV-00070",
-  "old_parent": "",
-  "open_in_new_tab": 0,
-  "parent_sf_sidebar_item": null,
-  "sort_order": 80,
   "url": null
  },
  {
@@ -236,10 +180,10 @@
   "icon": "lock",
   "is_group": 0,
   "item_type": "Link",
-  "label": "Role Permissions",
+  "label": "Permissions",
   "link_to": "permission-manager",
   "link_type": "Page",
-  "modified": "2026-12-25 09:33:08.319949",
+  "modified": "2026-12-25 18:42:10.348390",
   "name": "SFNAV-00073",
   "old_parent": "SFNAV-00070",
   "open_in_new_tab": 0,
