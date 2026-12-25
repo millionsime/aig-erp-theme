@@ -1,0 +1,138 @@
+{
+ "actions": [],
+ "creation": "2026-12-25 06:00:00.000000",
+ "description": "Global configuration for the SF Theme shadcn-style SaaS Sidebar, User Dropdown Menu, and Sidebar Modification Restrictions.",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "section_behavior",
+  "enable_custom_sidebar",
+  "brand_title",
+  "sidebar_width",
+  "column_break_behavior",
+  "default_collapsed",
+  "show_search_trigger",
+  "show_notifications_trigger",
+  "show_theme_toggle",
+  "section_user_menu",
+  "user_menu_items",
+  "section_modification_restrictions",
+  "restricted_editor_roles",
+  "restricted_editor_users"
+ ],
+ "fields": [
+  {
+   "default": "1",
+   "description": "Replace the default Frappe Desk sidebar and dock with the SF Theme SaaS Sidebar.",
+   "fieldname": "enable_custom_sidebar",
+   "fieldtype": "Check",
+   "label": "Enable Custom Sidebar"
+  },
+  {
+   "description": "Optional workspace or organization subtitle shown in the sidebar header.",
+   "fieldname": "brand_title",
+   "fieldtype": "Data",
+   "label": "Workspace Subtitle"
+  },
+  {
+   "default": "256",
+   "description": "Expanded sidebar width in pixels (200 - 360).",
+   "fieldname": "sidebar_width",
+   "fieldtype": "Int",
+   "label": "Sidebar Width (px)"
+  },
+  {
+   "fieldname": "column_break_behavior",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "description": "Start sidebar collapsed to icon rail for users who have not set a preference.",
+   "fieldname": "default_collapsed",
+   "fieldtype": "Check",
+   "label": "Collapsed by Default"
+  },
+  {
+   "default": "1",
+   "fieldname": "show_search_trigger",
+   "fieldtype": "Check",
+   "label": "Show Quick Search Button"
+  },
+  {
+   "default": "1",
+   "fieldname": "show_notifications_trigger",
+   "fieldtype": "Check",
+   "label": "Show Notifications Trigger"
+  },
+  {
+   "default": "1",
+   "fieldname": "show_theme_toggle",
+   "fieldtype": "Check",
+   "label": "Show Theme Toggle in User Menu"
+  },
+  {
+   "description": "Configure routing links and actions displayed inside the top Sidebar User Dropdown Menu.",
+   "fieldname": "section_user_menu",
+   "fieldtype": "Section Break",
+   "label": "Top Header User Dropdown Menu"
+  },
+  {
+   "fieldname": "user_menu_items",
+   "fieldtype": "Table",
+   "label": "User Menu Items",
+   "options": "SF Sidebar User Menu Item"
+  },
+  {
+   "description": "Only System Manager and Workspace Manager roles can manage the sidebar. Any role or user listed below is explicitly blocked from creating, editing, reordering, or deleting sidebar items and settings (Administrator is always exempt). Only unrestricted System Managers can edit these restrictions.",
+   "fieldname": "section_modification_restrictions",
+   "fieldtype": "Section Break",
+   "label": "Sidebar Modification Restrictions"
+  },
+  {
+   "fieldname": "restricted_editor_roles",
+   "fieldtype": "Table",
+   "label": "Restricted Roles (Cannot Modify Sidebar)",
+   "options": "SF Sidebar Item Role"
+  },
+  {
+   "fieldname": "restricted_editor_users",
+   "fieldtype": "Table",
+   "label": "Restricted Users (Cannot Modify Sidebar)",
+   "options": "SF Sidebar Item User"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-12-25 07:25:00.000000",
+ "modified_by": "Administrator",
+ "module": "AIG Custom Theme",
+ "name": "SF Sidebar Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "Workspace Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "ASC",
+ "states": [],
+ "track_changes": 1
+}
