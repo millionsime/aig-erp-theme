@@ -24,7 +24,14 @@
   "url": null
  },
  {
-  "allowed_roles": [],
+  "allowed_roles": [
+   {
+    "role": "Accounts Manager"
+   },
+   {
+    "role": "Accounts User"
+   }
+  ],
   "allowed_users": [],
   "badge": "",
   "default_open": 0,
@@ -39,7 +46,7 @@
   "label": "Home",
   "link_to": "Home",
   "link_type": "Workspace",
-  "modified": "2026-12-25 21:10:53.497244",
+  "modified": "2026-12-26 13:32:48.770215",
   "name": "SFNAV-00039",
   "old_parent": "",
   "open_in_new_tab": 0,
@@ -218,7 +225,7 @@
  {
   "allowed_roles": [
    {
-    "role": "Sales User"
+    "role": "Sales Clerk"
    }
   ],
   "allowed_users": [],
@@ -235,7 +242,7 @@
   "label": "Point of Sale",
   "link_to": "point-of-sale",
   "link_type": "Page",
-  "modified": "2026-12-25 20:49:00.097049",
+  "modified": "2026-12-26 13:20:47.615500",
   "name": "SFNAV-00080",
   "old_parent": "SFNAV-00083",
   "open_in_new_tab": 0,
@@ -244,7 +251,11 @@
   "url": null
  },
  {
-  "allowed_roles": [],
+  "allowed_roles": [
+   {
+    "role": "Accounts Manager"
+   }
+  ],
   "allowed_users": [],
   "badge": null,
   "default_open": 0,
@@ -259,7 +270,7 @@
   "label": "Finance",
   "link_to": null,
   "link_type": "None",
-  "modified": "2026-12-25 21:27:46.145737",
+  "modified": "2026-12-26 13:31:42.697076",
   "name": "SFNAV-00081",
   "old_parent": "",
   "open_in_new_tab": 0,
@@ -1416,7 +1427,11 @@
   "url": null
  },
  {
-  "allowed_roles": [],
+  "allowed_roles": [
+   {
+    "role": "Sales Clerk"
+   }
+  ],
   "allowed_users": [],
   "badge": null,
   "default_open": 0,
@@ -1431,7 +1446,7 @@
   "label": "Sales",
   "link_to": null,
   "link_type": "None",
-  "modified": "2026-12-25 21:28:13.224953",
+  "modified": "2026-12-26 13:21:05.942936",
   "name": "SFNAV-00083",
   "old_parent": "",
   "open_in_new_tab": 0,
@@ -1440,7 +1455,14 @@
   "url": null
  },
  {
-  "allowed_roles": [],
+  "allowed_roles": [
+   {
+    "role": "Stock Manager"
+   },
+   {
+    "role": "Stock User"
+   }
+  ],
   "allowed_users": [],
   "badge": null,
   "default_open": 0,
@@ -1455,7 +1477,7 @@
   "label": "Inventory",
   "link_to": null,
   "link_type": "None",
-  "modified": "2026-12-25 21:28:23.060531",
+  "modified": "2026-12-26 13:47:57.471523",
   "name": "SFNAV-00099",
   "old_parent": "",
   "open_in_new_tab": 0,
@@ -1464,7 +1486,11 @@
   "url": null
  },
  {
-  "allowed_roles": [],
+  "allowed_roles": [
+   {
+    "role": "Accounts Manager"
+   }
+  ],
   "allowed_users": [],
   "badge": null,
   "default_open": 0,
@@ -1479,12 +1505,40 @@
   "label": "Accounting",
   "link_to": null,
   "link_type": "None",
-  "modified": "2026-12-26 09:48:27.701566",
+  "modified": "2026-12-26 13:31:14.767108",
   "name": "SFNAV-00004",
   "old_parent": "",
   "open_in_new_tab": 0,
   "parent_sf_sidebar_item": null,
   "sort_order": 20,
+  "url": null
+ },
+ {
+  "allowed_roles": [
+   {
+    "role": "Accounts Manager"
+   }
+  ],
+  "allowed_users": [],
+  "badge": null,
+  "default_open": 0,
+  "doc_view": "",
+  "docstatus": 0,
+  "doctype": "SF Sidebar Item",
+  "enabled": 1,
+  "enforce_target_permission": 1,
+  "icon": "",
+  "is_group": 0,
+  "item_type": "Link",
+  "label": "Closing Entry",
+  "link_to": "POS Closing Entry",
+  "link_type": "DocType",
+  "modified": "2026-12-26 13:32:16.740258",
+  "name": "SFNAV-00130",
+  "old_parent": "SFNAV-00083",
+  "open_in_new_tab": 0,
+  "parent_sf_sidebar_item": "SFNAV-00083",
+  "sort_order": 0,
   "url": null
  }
 ]
