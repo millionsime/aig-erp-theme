@@ -1,10 +1,10 @@
 [project]
 name = "custom_theme"
 authors = [
-    { name = "aig-tech", email = "simemillion@gmail.com"}
+    { name = "Mesfin Tsegaye", email = "codewithmesfin@gmail.com"}
 ]
-description = "AIG theme logo coor"
-requires-python = ">=3.14"
+description = "Simple Frappe Theme"
+requires-python = ">=3.10"
 readme = "README.md"
 dynamic = ["version"]
 dependencies = [
@@ -20,12 +20,12 @@ build-backend = "flit_core.buildapi"
 # package_name = "~=1.1.0"
 
 # These apt dependencies will be installed from Ubuntu repositories when you host your app on Frappe Cloud
-[deploy.dependencies.apt]
-packages = []
+[tool.frappe-cloud]
+apt-dependencies = []
 
 [tool.ruff]
 line-length = 110
-target-version = "py314"
+target-version = "py310"
 
 [tool.ruff.lint]
 select = [
