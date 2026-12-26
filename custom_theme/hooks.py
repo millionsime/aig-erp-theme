@@ -43,13 +43,20 @@ AIG_ROLES = [
 	"AIG Team Leader",
 ]
 
-app_include_css = "/assets/custom_theme/css/custom_theme.css?v=2"
-app_include_js = "/assets/custom_theme/js/aig_desk.js?v=2"
+# UI (Mesfin, theme PR #8/#9): shadcn-style sidebar, top user menu, login page.
+# aig_desk.js stays loaded for the AIG logo and themed desktop icons.
+app_include_css = ["custom_theme.bundle.css"]
+app_include_js = ["custom_theme.bundle.js", "/assets/custom_theme/js/aig_desk.js?v=3"]
 
 # Auth pages (login, forgot password, etc.)
 # Bump ?v= when changing these assets so browsers drop their cached copy.
-web_include_css = "/assets/custom_theme/css/aig_login.css?v=5"
-web_include_js = "/assets/custom_theme/js/aig_login.js?v=4"
+web_include_css = ["custom_theme_login.bundle.css"]
+web_include_js = ["custom_theme_login.bundle.js"]
+
+# Sidebar boot payload and first-time setup (Mesfin, theme PR #8).
+extend_bootinfo = "custom_theme.boot.extend_bootinfo"
+after_install = "custom_theme.install.after_install"
+after_migrate = ["custom_theme.install.after_migrate"]
 
 # AIG configuration fixtures (2026-09-28): everything the site carried only in
 # its DB is exported here via `bench --site frontend export-fixtures` and
@@ -99,6 +106,29 @@ fixtures = [
 	# Workflows, Server Scripts and Client Scripts are no longer theme fixtures
 	# (Nov 2026): each business app owns its own process automation. See
 	# patches/v2/remove_theme_process_automation.py.
+	# Sidebar (Mesfin, theme PR #8): only Frappe/theme-owned nav items + settings.
+	{
+		"dt": "SF Sidebar Item",
+		"or_filters": [
+			[
+				"link_to",
+				"in",
+				[
+					"SF Sidebar Item",
+					"SF Sidebar Settings",
+					"User",
+					"Role",
+					"permission-manager",
+					"System Settings",
+					"ToDo",
+					"Event",
+					"Note",
+				],
+			],
+			["label", "in", ["Desktop", "Home", "Navigation & Theme", "Users & Security"]],
+		],
+	},
+	{"dt": "SF Sidebar Settings"},
 ]
 # NOTE: custom DocTypes (AIG Committee Signoff, AIG Stock Migration Batch/Row)
 # cannot be exported as fixtures outside developer mode; they are created
@@ -268,6 +298,8 @@ has_permission = {
 	"Workflow": f"{w}.has_permission",
 	"Custom Field": f"{w}.has_permission",
 	"Property Setter": f"{w}.has_permission",
+	"SF Sidebar Item": "custom_theme.api.sidebar.has_sidebar_item_permission",
+	"SF Sidebar Settings": "custom_theme.api.sidebar.has_sidebar_settings_permission",
 }
 
 # Document Events
@@ -426,6 +458,18 @@ doc_events.update(
 
 # Reorder alerts (daily) and the monthly stock-count reminder. Both no-op when
 # their switch in AIG Minimum ERP Settings is off.
+# Sidebar cache invalidation (Mesfin, theme PR #8).
+_SB = "custom_theme.api.sidebar.clear_sidebar_cache"
+doc_events.setdefault("User", {})["on_update"] = _SB
+doc_events.update(
+	{
+		"Role": {"on_update": _SB, "on_trash": _SB},
+		"Custom DocPerm": {"on_update": _SB, "on_trash": _SB},
+		"Role Profile": {"on_update": _SB},
+		"System Settings": {"on_update": _SB},
+	}
+)
+
 scheduler_events = {
 	"daily": [f"{_INV}.daily_reorder_alerts"],
 	"monthly": [f"{_INV}.monthly_stock_count_reminder"],
