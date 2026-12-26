@@ -106,28 +106,10 @@ fixtures = [
 	# Workflows, Server Scripts and Client Scripts are no longer theme fixtures
 	# (Nov 2026): each business app owns its own process automation. See
 	# patches/v2/remove_theme_process_automation.py.
-	# Sidebar (Mesfin, theme PR #8): only Frappe/theme-owned nav items + settings.
-	{
-		"dt": "SF Sidebar Item",
-		"or_filters": [
-			[
-				"link_to",
-				"in",
-				[
-					"SF Sidebar Item",
-					"SF Sidebar Settings",
-					"User",
-					"Role",
-					"permission-manager",
-					"System Settings",
-					"ToDo",
-					"Event",
-					"Note",
-				],
-			],
-			["label", "in", ["Desktop", "Home", "Navigation & Theme", "Users & Security"]],
-		],
-	},
+	# Sidebar: the whole AIG navigation tree (every SF Sidebar Item) and its
+	# settings. Build the menu on a dev site with developer_mode on, then
+	# bench --site <site> export-fixtures --app custom_theme
+	{"dt": "SF Sidebar Item"},
 	{"dt": "SF Sidebar Settings"},
 ]
 # NOTE: custom DocTypes (AIG Committee Signoff, AIG Stock Migration Batch/Row)
