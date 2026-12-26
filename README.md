@@ -132,7 +132,7 @@ Navigate to `/app/sf-sidebar-settings` to customize:
 
 ### 6. Exporting & Deploying Fixtures (Dev → Production)
 
-Only Frappe-framework and `custom_theme`-owned records (**`SF Sidebar Item`** scoped to Frappe/theme links and **`SF Sidebar Settings`**) are exported via fixtures in `custom_theme/hooks.py`, keeping `custom_theme` completely portable across any Frappe app without conflicting with app-specific Workspaces, Roles, or DocType permissions:
+All **`SF Sidebar Item`** and **`SF Sidebar Settings`** records are exported via fixtures in `custom_theme/hooks.py`:
 
 ```
 custom_theme/fixtures/
