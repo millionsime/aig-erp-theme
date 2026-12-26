@@ -91,6 +91,7 @@ class SFSidebarSettings(Document):
 			not frappe.flags.in_install
 			and not frappe.flags.in_migrate
 			and not getattr(frappe.flags, "in_fixtures", False)
+			and not getattr(frappe.flags, "in_import", False)
 			and not self.flags.ignore_permissions
 		):
 			from custom_theme.api.sidebar import assert_can_manage_sidebar
@@ -153,6 +154,13 @@ class SFSidebarSettings(Document):
 		self.set("restricted_editor_users", unique_users)
 
 	def on_update(self):
+		if (
+			getattr(frappe.flags, "in_fixtures", False)
+			or getattr(frappe.flags, "in_import", False)
+			or frappe.flags.in_migrate
+			or frappe.flags.in_install
+		):
+			return
 		from custom_theme.api.sidebar import clear_sidebar_cache
 
 		clear_sidebar_cache(publish_realtime=True)

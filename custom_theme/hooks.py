@@ -15,40 +15,12 @@ web_include_js = ["custom_theme_login.bundle.js"]
 extend_bootinfo = "custom_theme.boot.extend_bootinfo"
 
 after_install = "custom_theme.install.after_install"
+after_sync = "custom_theme.install.after_sync"
 after_migrate = ["custom_theme.install.after_migrate"]
 
 fixture_auto_order = True
 fixtures = [
-	{
-		"dt": "SF Sidebar Item",
-		"or_filters": [
-			[
-				"link_to",
-				"in",
-				[
-					"SF Sidebar Item",
-					"SF Sidebar Settings",
-					"User",
-					"Role",
-					"permission-manager",
-					"System Settings",
-					"ToDo",
-					"Event",
-					"Note",
-				],
-			],
-			[
-				"label",
-				"in",
-				[
-					"Desktop",
-					"Home",
-					"Navigation & Theme",
-					"Users & Security",
-				],
-			],
-		],
-	},
+	{"dt": "SF Sidebar Item"},
 	{"dt": "SF Sidebar Settings"},
 ]
 

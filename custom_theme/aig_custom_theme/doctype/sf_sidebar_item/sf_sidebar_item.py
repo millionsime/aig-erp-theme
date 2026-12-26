@@ -39,11 +39,17 @@ def validate_safe_url(url: str | None, field_label: str = "URL") -> str:
 class SFSidebarItem(NestedSet):
 	nsm_parent_field = "parent_sf_sidebar_item"
 
+	def _is_bulk_sync(self) -> bool:
+		return bool(
+			getattr(frappe.flags, "in_fixtures", False)
+			or getattr(frappe.flags, "in_import", False)
+		)
+
 	def _check_manager_permission(self):
 		if (
 			frappe.flags.in_install
 			or frappe.flags.in_migrate
-			or getattr(frappe.flags, "in_fixtures", False)
+			or self._is_bulk_sync()
 			or self.flags.ignore_permissions
 		):
 			return
@@ -97,7 +103,7 @@ class SFSidebarItem(NestedSet):
 			as_dict=True,
 		)
 		if not parent:
-			if getattr(frappe.flags, "in_fixtures", False):
+			if self._is_bulk_sync():
 				return
 			frappe.throw(_("Parent Sidebar Item {0} does not exist.").format(self.parent_sf_sidebar_item))
 
@@ -127,7 +133,7 @@ class SFSidebarItem(NestedSet):
 				self.doc_view = None
 			if not self.link_to:
 				frappe.throw(_("Link To is required when Link Type is {0}.").format(self.link_type))
-			if not frappe.db.exists(self.link_type, self.link_to):
+			if not self._is_bulk_sync() and not frappe.db.exists(self.link_type, self.link_to):
 				frappe.throw(_("{0} '{1}' does not exist.").format(self.link_type, self.link_to))
 		else:
 			self.link_to = None
@@ -153,12 +159,14 @@ class SFSidebarItem(NestedSet):
 		self.set("allowed_users", unique_users)
 
 	def on_update(self):
-		super().on_update()
+		if not self._is_bulk_sync():
+			super().on_update()
 		self._invalidate_sidebar_cache()
 
 	def on_trash(self):
 		self._check_manager_permission()
-		super().on_trash(allow_root_deletion=True)
+		if not self._is_bulk_sync():
+			super().on_trash(allow_root_deletion=True)
 		self._invalidate_sidebar_cache()
 
 	def before_rename(self, olddn, newdn, merge=False):
@@ -168,6 +176,8 @@ class SFSidebarItem(NestedSet):
 		self._invalidate_sidebar_cache()
 
 	def _invalidate_sidebar_cache(self):
+		if self._is_bulk_sync() or frappe.flags.in_migrate or frappe.flags.in_install:
+			return
 		from custom_theme.api.sidebar import clear_sidebar_cache
 
 		clear_sidebar_cache(publish_realtime=True)

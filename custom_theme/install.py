@@ -6,20 +6,66 @@ import os
 import frappe
 
 
-def _has_exported_sidebar_fixtures() -> bool:
+def _get_exported_sidebar_fixture_names() -> set[str]:
 	fixtures_dir = frappe.get_app_path("custom_theme", "fixtures")
 	if not os.path.isdir(fixtures_dir):
-		return False
-	for fname in os.listdir(fixtures_dir):
+		return set()
+	names: set[str] = set()
+	for fname in sorted(os.listdir(fixtures_dir)):
 		if fname.endswith("sf_sidebar_item.json"):
 			try:
 				with open(os.path.join(fixtures_dir, fname), encoding="utf-8") as f:
 					data = json.load(f)
-				if isinstance(data, list) and len(data) > 0:
-					return True
+				if isinstance(data, list):
+					for row in data:
+						if isinstance(row, dict) and row.get("name"):
+							names.add(row["name"])
 			except Exception:
 				continue
-	return False
+	return names
+
+
+def _has_exported_sidebar_fixtures() -> bool:
+	return bool(_get_exported_sidebar_fixture_names())
+
+
+def _prune_stale_sidebar_items_in_production():
+	if frappe.conf.developer_mode:
+		return
+	if not frappe.db.table_exists("SF Sidebar Item"):
+		return
+
+	fixture_names = _get_exported_sidebar_fixture_names()
+	if not fixture_names:
+		return
+
+	existing_names = set(frappe.get_all("SF Sidebar Item", pluck="name"))
+	if not fixture_names.issubset(existing_names):
+		return
+
+	stale_names = existing_names - fixture_names
+	if not stale_names:
+		return
+
+	prev_in_fixtures = getattr(frappe.flags, "in_fixtures", False)
+	frappe.flags.in_fixtures = True
+	try:
+		for name in stale_names:
+			frappe.delete_doc("SF Sidebar Item", name, force=1, ignore_permissions=True, for_reload=True)
+	finally:
+		frappe.flags.in_fixtures = prev_in_fixtures
+
+
+def _finalize_sidebar_sync():
+	_prune_stale_sidebar_items_in_production()
+	if frappe.db.table_exists("SF Sidebar Item") and frappe.db.count("SF Sidebar Item") > 0:
+		from custom_theme.api.sidebar import _rebuild_sidebar_tree
+
+		_rebuild_sidebar_tree()
+
+	from custom_theme.api.sidebar import clear_sidebar_cache
+
+	clear_sidebar_cache(publish_realtime=False)
 
 
 def after_install():
@@ -32,15 +78,12 @@ def after_install():
 	clear_sidebar_cache(publish_realtime=False)
 
 
+def after_sync():
+	_finalize_sidebar_sync()
+
+
 def after_migrate():
-	if frappe.db.table_exists("SF Sidebar Item") and frappe.db.count("SF Sidebar Item") > 0:
-		from custom_theme.api.sidebar import _rebuild_sidebar_tree
-
-		_rebuild_sidebar_tree()
-
-	from custom_theme.api.sidebar import clear_sidebar_cache
-
-	clear_sidebar_cache(publish_realtime=False)
+	_finalize_sidebar_sync()
 
 
 def setup_default_settings():

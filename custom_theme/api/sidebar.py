@@ -24,6 +24,31 @@ def _cache():
 
 
 def _rebuild_sidebar_tree():
+	if frappe.db.table_exists("SF Sidebar Item"):
+		frappe.db.sql(
+			"""
+			UPDATE `tabSF Sidebar Item`
+			SET old_parent = COALESCE(parent_sf_sidebar_item, '')
+			"""
+		)
+		parent_names = {
+			p
+			for p in frappe.get_all(
+				"SF Sidebar Item",
+				filters={"parent_sf_sidebar_item": ("is", "set")},
+				pluck="parent_sf_sidebar_item",
+			)
+			if p
+		}
+		if parent_names:
+			frappe.db.set_value(
+				"SF Sidebar Item",
+				{"name": ("in", list(parent_names)), "is_group": 0},
+				"is_group",
+				1,
+				update_modified=False,
+			)
+
 	params = inspect.signature(rebuild_tree).parameters
 	if len(params) >= 2:
 		rebuild_tree("SF Sidebar Item", "parent_sf_sidebar_item")
