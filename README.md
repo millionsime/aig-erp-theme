@@ -4,27 +4,6 @@ A modern, production-grade **shadcn/ui-inspired SaaS Sidebar & UI/UX theme** for
 
 ---
 
-## Key Features
-
-- **Complete Default Sidebar Override (v15, v16 & Future Versions)**: Cleanly replaces Frappe's legacy workspace sidebar (v15) and body sidebar/dock (v16+) without breaking Form/List sidebars, native Awesomebar search, or Notifications.
-- **Dynamic Unlimited-Depth Nesting**: Manage navigation hierarchies of any depth (1, 2, 3, 5+ levels) through the NestedSet Tree DocType **`SF Sidebar Item`** (`/app/sf-sidebar-item/view/tree`).
-- **Every Frappe Destination Supported at Any Level**: Link any item at any nesting depth to a `DocType` (List, Tree, Report Builder, Dashboard, New, Calendar, Kanban), `Workspace`, `Page`, `Report`, `Dashboard`, `External Link`, `URL`, or collapsible folder (`None`), with per-item **`Open in New Tab`** control (defaults to opening within the current page).
-- **Frappe Native Icon Picker**: Uses Frappe's built-in searchable `Icon` picker across `SF Sidebar Item`, Tree View Quick-Add, and `SF Sidebar Settings`, rendering all Frappe-supported Lucide, Espresso, and Custom Icons with automatic Light/Dark ink inheritance.
-- **Top Header User Dropdown Menu**: Displays the logged-in user's avatar, name, and email/role with a customizable, role-filtered shadcn dropdown menu (routing links, `{user}` placeholder support, Light/Dark theme switch, My Settings, Session Defaults, Reload Cache, and Log out).
-- **Bottom Collapse Toggle & Icon Rail**: Clean bottom collapse/expand button (`⌘B` / `Ctrl+B` or `Ctrl+/`) switching smoothly between the full sidebar and a `56px` icon rail with floating tooltips and multi-level hover flyout menus.
-- **Original Search & Notifications Experience**: Preserves Frappe's borderless sidebar Search (`⌘K` / `Ctrl+K` native Awesomebar with `⌘G` Global Search handoff) and Notifications trigger.
-- **Drag-and-Drop & Numeric Ordering**: Authorized managers in Developer Mode can drag any nav item directly inside the sidebar to reorder (`before` / `after`) or nest (`inside`) at any level, or set an explicit numeric `Sort Order` in Form View or Tree View.
-- **Instant Live Reflection**: Every create, edit, reorder, rename, or delete updates the live sidebar immediately via post-commit cache invalidation, Socket.IO realtime events, and cross-tab `BroadcastChannel` sync.
-- **Production-Grade Security & RBAC**:
-  - **100% Server-Side Filtering**: Navigation items are filtered per user by explicit `Allowed Roles`, `Allowed Users`, subtree inheritance, empty-folder pruning, and Frappe's native target permissions.
-  - **Developer Mode Lockdown**: Sidebar editing, creation, reordering, and deletion are strictly blocked in production unless `developer_mode` is enabled on the site.
-  - **Manager Roles & Explicit Editor Restrictions**: Only `System Manager` and `Workspace Manager` roles (in Developer Mode) can manage the sidebar, and administrators can explicitly block specific users or roles from modifying the sidebar in `SF Sidebar Settings`.
-- **Responsive Mobile Bottom Navbar**: On mobile screens (`< 768px`), displays a sleek bottom navigation bar (`Home`, `Search`, `Alerts`, `Profile`, and **`Menu`** on the right/end) that slides open the full sidebar drawer smoothly.
-- **Workspace Auto-Reflow**: Automatically collapses blank spaces left behind when role- or user-restricted Workspace Shortcuts, Cards, Number Cards, Charts, Quick Lists, or Custom Blocks are hidden, seamlessly rearranging remaining items without affecting Workspace Edit Mode.
-- **Light Mode, Dark Mode & RTL Ready**: Automatically syncs with Frappe's theme mode (`Light`, `Dark`, `Automatic`) and ships with RTL CSS builds.
-
----
-
 ## Requirements & Compatibility
 
 | Component | Supported Versions |
