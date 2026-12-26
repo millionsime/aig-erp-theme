@@ -1,0 +1,16 @@
+{
+  "name": "custom_theme",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Simple Frappe Theme - Dynamic Role-Based shadcn SaaS Sidebar",
+  "scripts": {
+    "build:css": "tailwindcss -i ./custom_theme/public/css/tailwind_input.css -o ./custom_theme/public/css/_custom_theme_tailwind.scss --minify",
+    "watch:css": "tailwindcss -i ./custom_theme/public/css/tailwind_input.css -o ./custom_theme/public/css/_custom_theme_tailwind.scss --watch"
+  },
+  "dependencies": {
+    "lucide-vue-next": "^0.469.0"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.17"
+  }
+}

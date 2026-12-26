@@ -1,0 +1,129 @@
+[
+ {
+  "brand_title": null,
+  "default_collapsed": 1,
+  "docstatus": 0,
+  "doctype": "SF Sidebar Settings",
+  "enable_custom_sidebar": 1,
+  "modified": "2026-12-25 09:32:09.323372",
+  "name": "SF Sidebar Settings",
+  "restricted_editor_roles": [],
+  "restricted_editor_users": [],
+  "show_notifications_trigger": 1,
+  "show_search_trigger": 1,
+  "show_theme_toggle": 1,
+  "sidebar_width": 256,
+  "user_menu_items": [
+   {
+    "action_key": "",
+    "enabled": 1,
+    "icon": "user",
+    "item_type": "Route",
+    "label": "My Profile",
+    "open_in_new_tab": 0,
+    "role": null,
+    "route": "/app/user/{user}"
+   },
+   {
+    "action_key": "my_settings",
+    "enabled": 1,
+    "icon": "settings",
+    "item_type": "Action",
+    "label": "My Settings",
+    "open_in_new_tab": 0,
+    "role": null,
+    "route": null
+   },
+   {
+    "action_key": "session_defaults",
+    "enabled": 1,
+    "icon": "sliders-horizontal",
+    "item_type": "Action",
+    "label": "Session Defaults",
+    "open_in_new_tab": 0,
+    "role": null,
+    "route": null
+   },
+   {
+    "action_key": "",
+    "enabled": 1,
+    "icon": null,
+    "item_type": "Divider",
+    "label": "Divider Admin",
+    "open_in_new_tab": 0,
+    "role": null,
+    "route": null
+   },
+   {
+    "action_key": "",
+    "enabled": 1,
+    "icon": "panel-left",
+    "item_type": "Route",
+    "label": "Manage Sidebar",
+    "open_in_new_tab": 0,
+    "role": "System Manager",
+    "route": "/app/sf-sidebar-item/view/tree"
+   },
+   {
+    "action_key": "",
+    "enabled": 1,
+    "icon": "wrench",
+    "item_type": "Route",
+    "label": "Sidebar Settings",
+    "open_in_new_tab": 0,
+    "role": "System Manager",
+    "route": "/app/sf-sidebar-settings"
+   },
+   {
+    "action_key": "",
+    "enabled": 1,
+    "icon": null,
+    "item_type": "Divider",
+    "label": "Divider System",
+    "open_in_new_tab": 0,
+    "role": null,
+    "route": null
+   },
+   {
+    "action_key": "keyboard_shortcuts",
+    "enabled": 1,
+    "icon": "keyboard",
+    "item_type": "Action",
+    "label": "Keyboard Shortcuts",
+    "open_in_new_tab": 0,
+    "role": null,
+    "route": null
+   },
+   {
+    "action_key": "reload_cache",
+    "enabled": 1,
+    "icon": "rotate-ccw",
+    "item_type": "Action",
+    "label": "Reload Cache",
+    "open_in_new_tab": 0,
+    "role": null,
+    "route": null
+   },
+   {
+    "action_key": "",
+    "enabled": 1,
+    "icon": null,
+    "item_type": "Divider",
+    "label": "Divider Logout",
+    "open_in_new_tab": 0,
+    "role": null,
+    "route": null
+   },
+   {
+    "action_key": "logout",
+    "enabled": 1,
+    "icon": "log-out",
+    "item_type": "Action",
+    "label": "Log out",
+    "open_in_new_tab": 0,
+    "role": null,
+    "route": null
+   }
+  ]
+ }
+]

@@ -1,0 +1,452 @@
+body.sf-login-page {
+	margin: 0;
+	padding: 0;
+	min-height: 100vh;
+	min-height: 100dvh;
+	background-color: #ffffff;
+	font-family: var(--font-stack, -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif);
+	-webkit-font-smoothing: antialiased;
+	overflow-x: hidden;
+}
+
+body.sf-login-page .web-footer,
+body.sf-login-page footer.web-footer {
+	display: none !important;
+}
+
+body.sf-login-page nav.navbar {
+	position: fixed;
+	top: 0;
+	right: 0;
+	left: auto;
+	width: auto;
+	z-index: 40;
+	background: transparent !important;
+	border: none !important;
+	box-shadow: none !important;
+	padding: 16px 24px;
+}
+
+body.sf-login-page nav.navbar .navbar-brand {
+	display: none !important;
+}
+
+body.sf-login-page .page-content-wrapper,
+body.sf-login-page main.container,
+body.sf-login-page .page_content {
+	max-width: 100% !important;
+	width: 100% !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	min-height: 100vh;
+	min-height: 100dvh;
+}
+
+.sf-login-split {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+	min-height: 100vh;
+	min-height: 100dvh;
+	width: 100%;
+}
+
+.sf-login-brand-col {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	padding: 56px 48px;
+	background-color: #070b3f;
+	color: #f8fafc;
+	overflow: hidden;
+}
+
+.sf-login-brand-inner {
+	position: relative;
+	z-index: 2;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	text-align: center;
+	max-width: 440px;
+	width: 100%;
+	gap: 18px;
+}
+
+.sf-login-logo-box {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	background: transparent !important;
+	border: none !important;
+	box-shadow: none !important;
+	border-radius: 0 !important;
+	padding: 0 !important;
+	margin-bottom: 4px;
+}
+
+.sf-login-logo-box img {
+	max-height: 76px;
+	max-width: 220px;
+	width: auto;
+	height: auto;
+	object-fit: contain;
+	display: block;
+	background: transparent !important;
+}
+
+.sf-login-logo-fallback {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 32px;
+	font-weight: 800;
+	letter-spacing: -0.04em;
+	color: #ffffff;
+}
+
+.sf-login-eyebrow {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	padding: 6px 14px;
+	border-radius: 9999px;
+	background: rgba(255, 255, 255, 0.08);
+	border: 1px solid rgba(255, 255, 255, 0.14);
+	color: #cbd5e1;
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+}
+
+.sf-login-eyebrow-dot {
+	width: 6px;
+	height: 6px;
+	border-radius: 9999px;
+	background: #f97316;
+	box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.28);
+}
+
+.sf-login-brand-title {
+	margin: 0;
+	font-size: clamp(28px, 3vw, 38px);
+	font-weight: 700;
+	line-height: 1.16;
+	letter-spacing: -0.025em;
+	color: #ffffff;
+}
+
+.sf-login-brand-tagline {
+	margin: 0;
+	font-size: 15px;
+	line-height: 1.65;
+	color: rgba(226, 232, 240, 0.78);
+	max-width: 390px;
+}
+
+.sf-login-brand-footer {
+	position: absolute;
+	bottom: 24px;
+	left: 32px;
+	right: 32px;
+	z-index: 2;
+	text-align: center;
+	font-size: 12px;
+	color: rgba(203, 213, 225, 0.65);
+	letter-spacing: 0.01em;
+}
+
+.sf-login-form-col {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	padding: 48px 40px;
+	background-color: #ffffff;
+}
+
+.sf-login-form-inner {
+	width: 100%;
+	max-width: 380px;
+}
+
+body.sf-login-page .for-login,
+body.sf-login-page .for-forgot,
+body.sf-login-page .for-login-with-email-link,
+body.sf-login-page .for-signup,
+body.sf-login-page .for-email-login,
+body.sf-login-page .for-reset-password {
+	width: 100%;
+	padding: 0 !important;
+	margin: 0 !important;
+}
+
+body.sf-login-page .for-login .page-card,
+body.sf-login-page .for-forgot .page-card,
+body.sf-login-page .for-login-with-email-link .page-card,
+body.sf-login-page .for-signup .page-card,
+body.sf-login-page .for-email-login .page-card,
+body.sf-login-page .for-reset-password .page-card {
+	max-width: 100% !important;
+	width: 100% !important;
+	min-height: auto !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	background: transparent !important;
+	border: none !important;
+	border-radius: 0 !important;
+	box-shadow: none !important;
+}
+
+body.sf-login-page .page-card-head {
+	margin-bottom: 6px;
+	text-align: left;
+}
+
+body.sf-login-page .page-card-head img.app-logo {
+	display: none !important;
+}
+
+body.sf-login-page .page-card-head h4 {
+	font-size: 26px !important;
+	font-weight: 700 !important;
+	letter-spacing: -0.02em;
+	color: #09090b !important;
+	margin: 0 0 6px !important;
+}
+
+body.sf-login-page .page-card-head .page-card-subtitle {
+	font-size: 14px !important;
+	color: #71717a !important;
+	margin: 0 !important;
+}
+
+body.sf-login-page .page-card-body label {
+	font-size: 13px !important;
+	font-weight: 500 !important;
+	color: #3f3f46 !important;
+	margin-bottom: 6px !important;
+}
+
+body.sf-login-page .page-card-body input[type="text"],
+body.sf-login-page .page-card-body input[type="email"],
+body.sf-login-page .page-card-body input[type="password"],
+body.sf-login-page #twofactor_div input[type="text"] {
+	width: 100%;
+	height: 42px !important;
+	padding: 8px 12px !important;
+	font-size: 14px !important;
+	color: #09090b !important;
+	background-color: #ffffff !important;
+	border: 1px solid #d4d4d8 !important;
+	border-radius: 8px !important;
+	box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03) !important;
+	transition: border-color 150ms ease, box-shadow 150ms ease !important;
+}
+
+body.sf-login-page .page-card-body .password-field input {
+	padding-right: 40px !important;
+}
+
+body.sf-login-page .page-card-body input[type="text"]:focus,
+body.sf-login-page .page-card-body input[type="email"]:focus,
+body.sf-login-page .page-card-body input[type="password"]:focus,
+body.sf-login-page #twofactor_div input[type="text"]:focus {
+	outline: none !important;
+	border-color: #070b3f !important;
+	box-shadow: 0 0 0 3px rgba(7, 11, 63, 0.14) !important;
+}
+
+body.sf-login-page .page-card-body .form-group.invalid input[type="text"],
+body.sf-login-page .page-card-body .form-group.invalid input[type="email"],
+body.sf-login-page .page-card-body .form-group.invalid input[type="password"] {
+	border-color: #dc2626 !important;
+	box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.12) !important;
+}
+
+body.sf-login-page .page-card-body .password-field .toggle-password {
+	right: 12px !important;
+	top: 50% !important;
+	transform: translateY(-50%) !important;
+	color: #71717a;
+	stroke: #71717a;
+	cursor: pointer;
+}
+
+body.sf-login-page .forgot-password-message a,
+body.sf-login-page .page-card-body a[href="#forgot"],
+body.sf-login-page .sign-up-message a {
+	font-size: 13px !important;
+	font-weight: 500 !important;
+	color: #070b3f !important;
+	text-decoration: none !important;
+}
+
+body.sf-login-page .forgot-password-message a:hover,
+body.sf-login-page .page-card-body a[href="#forgot"]:hover,
+body.sf-login-page .sign-up-message a:hover {
+	color: #1d4ed8 !important;
+	text-decoration: underline !important;
+}
+
+body.sf-login-page .page-card-actions .es-button[data-variant="solid"],
+body.sf-login-page .page-card-actions .btn-primary,
+body.sf-login-page #twofactor_div .es-button[data-variant="solid"],
+body.sf-login-page #twofactor_div .btn-primary {
+	width: 100% !important;
+	height: 42px !important;
+	border-radius: 8px !important;
+	background-color: #070b3f !important;
+	border: 1px solid #070b3f !important;
+	color: #ffffff !important;
+	font-size: 14px !important;
+	font-weight: 600 !important;
+	letter-spacing: 0.01em;
+	cursor: pointer;
+	transition: background-color 150ms ease, transform 120ms ease, opacity 150ms ease !important;
+}
+
+body.sf-login-page .page-card-actions .es-button[data-variant="solid"]:hover:not(:disabled),
+body.sf-login-page .page-card-actions .btn-primary:hover:not(:disabled),
+body.sf-login-page #twofactor_div .es-button[data-variant="solid"]:hover:not(:disabled),
+body.sf-login-page #twofactor_div .btn-primary:hover:not(:disabled) {
+	background-color: #121a66 !important;
+	border-color: #121a66 !important;
+}
+
+body.sf-login-page .page-card-actions .es-button[data-variant="solid"]:disabled,
+body.sf-login-page .page-card-actions .btn-primary:disabled {
+	opacity: 0.55 !important;
+	cursor: not-allowed !important;
+}
+
+body.sf-login-page .page-card-actions .btn-login-option {
+	width: 100% !important;
+	min-height: 40px !important;
+	border-radius: 8px !important;
+	border: 1px solid #d4d4d8 !important;
+	background-color: #ffffff !important;
+	color: #18181b !important;
+	font-size: 13px !important;
+	font-weight: 500 !important;
+	display: inline-flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	gap: 8px !important;
+	text-decoration: none !important;
+	transition: background-color 150ms ease, border-color 150ms ease !important;
+}
+
+body.sf-login-page .page-card-actions .btn-login-option:hover {
+	background-color: #f4f4f5 !important;
+	border-color: #a1a1aa !important;
+}
+
+body.sf-login-page #twofactor_div .form-verify {
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+}
+
+body.sf-login-page #twofactor_div #otp_div {
+	font-size: 14px;
+	color: #52525b;
+	line-height: 1.5;
+}
+
+[data-theme="dark"] body.sf-login-page,
+[data-theme-mode="dark"] body.sf-login-page,
+[data-theme="dark"] body.sf-login-page .sf-login-form-col,
+[data-theme-mode="dark"] body.sf-login-page .sf-login-form-col {
+	background-color: #09090b;
+}
+
+[data-theme="dark"] body.sf-login-page .page-card-head h4,
+[data-theme-mode="dark"] body.sf-login-page .page-card-head h4 {
+	color: #fafafa !important;
+}
+
+[data-theme="dark"] body.sf-login-page .page-card-head .page-card-subtitle,
+[data-theme="dark"] body.sf-login-page .page-card-body label,
+[data-theme-mode="dark"] body.sf-login-page .page-card-head .page-card-subtitle,
+[data-theme-mode="dark"] body.sf-login-page .page-card-body label {
+	color: #a1a1aa !important;
+}
+
+[data-theme="dark"] body.sf-login-page .page-card-body input[type="text"],
+[data-theme="dark"] body.sf-login-page .page-card-body input[type="email"],
+[data-theme="dark"] body.sf-login-page .page-card-body input[type="password"],
+[data-theme="dark"] body.sf-login-page #twofactor_div input[type="text"],
+[data-theme-mode="dark"] body.sf-login-page .page-card-body input[type="text"],
+[data-theme-mode="dark"] body.sf-login-page .page-card-body input[type="email"],
+[data-theme-mode="dark"] body.sf-login-page .page-card-body input[type="password"],
+[data-theme-mode="dark"] body.sf-login-page #twofactor_div input[type="text"] {
+	background-color: #18181b !important;
+	border-color: #3f3f46 !important;
+	color: #fafafa !important;
+}
+
+[data-theme="dark"] body.sf-login-page .forgot-password-message a,
+[data-theme="dark"] body.sf-login-page .page-card-body a[href="#forgot"],
+[data-theme="dark"] body.sf-login-page .sign-up-message a,
+[data-theme-mode="dark"] body.sf-login-page .forgot-password-message a,
+[data-theme-mode="dark"] body.sf-login-page .page-card-body a[href="#forgot"],
+[data-theme-mode="dark"] body.sf-login-page .sign-up-message a {
+	color: #93c5fd !important;
+}
+
+[data-theme="dark"] body.sf-login-page .page-card-actions .es-button[data-variant="solid"],
+[data-theme="dark"] body.sf-login-page .page-card-actions .btn-primary,
+[data-theme-mode="dark"] body.sf-login-page .page-card-actions .es-button[data-variant="solid"],
+[data-theme-mode="dark"] body.sf-login-page .page-card-actions .btn-primary {
+	background-color: #fafafa !important;
+	border-color: #fafafa !important;
+	color: #09090b !important;
+}
+
+[data-theme="dark"] body.sf-login-page .page-card-actions .btn-login-option,
+[data-theme-mode="dark"] body.sf-login-page .page-card-actions .btn-login-option {
+	background-color: #18181b !important;
+	border-color: #3f3f46 !important;
+	color: #f4f4f5 !important;
+}
+
+@media (max-width: 900px) {
+	.sf-login-split {
+		grid-template-columns: 1fr;
+		grid-template-rows: auto 1fr;
+	}
+
+	.sf-login-brand-col {
+		padding: 36px 24px 32px;
+	}
+
+	.sf-login-brand-inner {
+		gap: 12px;
+	}
+
+	.sf-login-logo-box img {
+		max-height: 54px;
+		max-width: 180px;
+	}
+
+	.sf-login-brand-title {
+		font-size: 24px;
+	}
+
+	.sf-login-brand-tagline {
+		font-size: 13.5px;
+	}
+
+	.sf-login-brand-footer {
+		display: none;
+	}
+
+	.sf-login-form-col {
+		padding: 32px 24px 44px;
+		justify-content: flex-start;
+	}
+}
