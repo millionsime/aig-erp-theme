@@ -43,13 +43,13 @@ AIG_ROLES = [
 	"AIG Team Leader",
 ]
 
-app_include_css = '/assets/custom_theme/css/custom_theme.css?v=20261228-160-1'
-app_include_js = '/assets/custom_theme/js/aig_desk.js?v=20261228-160-1'
+app_include_css = "/assets/custom_theme/css/custom_theme.css?v=20261228-160-1"
+app_include_js = "/assets/custom_theme/js/aig_desk.js?v=20261228-160-1"
 
 # Auth pages (login, forgot password, etc.)
 # Bump ?v= when changing these assets so browsers drop their cached copy.
-web_include_css = '/assets/custom_theme/css/aig_login.css?v=20261228-070-1'
-web_include_js = '/assets/custom_theme/js/aig_login.js?v=20261227-025-1'
+web_include_css = "/assets/custom_theme/css/aig_login.css?v=20261228-070-1"
+web_include_js = "/assets/custom_theme/js/aig_login.js?v=20261227-025-1"
 
 # AIG configuration fixtures (2026-09-28): everything the site carried only in
 # its DB is exported here via `bench --site frontend export-fixtures` and
@@ -75,10 +75,14 @@ fixtures = [
 	# the UI. is_system_generated=1 marks rows erpnext/hrms create from code;
 	# those are re-created by their own apps and are deliberately skipped.
 	{"dt": "Custom Field", "filters": [["is_system_generated", "=", 0], ["name", "not in", AIG_HR_FIELDS]]},
-	{"dt": "Property Setter", "filters": [["name", "not in", AIG_HR_PROPERTY_SETTERS]], "or_filters": [
-		["is_system_generated", "=", 0],
-		["name", "in", LEGACY_PROPERTY_SETTERS],
-	]},
+	{
+		"dt": "Property Setter",
+		"filters": [["name", "not in", AIG_HR_PROPERTY_SETTERS]],
+		"or_filters": [
+			["is_system_generated", "=", 0],
+			["name", "in", LEGACY_PROPERTY_SETTERS],
+		],
+	},
 	{"dt": "Role", "filters": [["name", "like", "AIG%"], ["name", "not in", AIG_HR_ROLES]]},
 	# Leave Types we own (the 3 the foundation layer ships): Annual + Maternity
 	# are foundation-owned; Sick keeps its AIG row so no MIS STAT uses it.
@@ -91,7 +95,10 @@ fixtures = [
 	# AIG CoA importer chain runs (aig-erp-config scripts 80-86). Importing them
 	# before that aborts every fresh install with a LinkValidationError. They are
 	# rebuilt by:  bench --site <site> execute aig_custom_theme.setup.ensure_tax_setup.run
-	{"dt": "Module Def", "filters": [["name", "like", "AIG%"], ["name", "not in", ["AIG Ethiopian Calendar", "AIG HR"]]]},
+	{
+		"dt": "Module Def",
+		"filters": [["name", "like", "AIG%"], ["name", "not in", ["AIG Ethiopian Calendar", "AIG HR"]]],
+	},
 	{"dt": "Print Format", "filters": [["standard", "=", "No"]]},
 	{"dt": "Report", "filters": [["is_standard", "=", "No"]]},
 	{"dt": "Notification", "filters": [["is_standard", "=", 0]]},
@@ -274,7 +281,7 @@ has_permission = {
 # ---------------
 # Hook on document methods and events
 
-# AIG foundation hooks (app code, never DB Server Scripts -- see docs): 
+# AIG foundation hooks (app code, never DB Server Scripts -- see docs):
 #  - Employee validate: derive Leave Approver from Reports To (closest boss)
 #  - Leave Application validate: no self-approval + closest-boss-only guard
 #  - Quality Inspection / Purchase Order / RFQ validate: committee guard
@@ -287,13 +294,13 @@ doc_events = {
 	},
 	"Quality Inspection": {
 		"validate": "custom_theme.aig_custom_theme.committee.guard.validate",
-},
+	},
 	"Purchase Order": {
 		"validate": "custom_theme.aig_custom_theme.committee.guard.validate",
-},
+	},
 	"Request for Quotation": {
 		"validate": "custom_theme.aig_custom_theme.committee.guard.validate",
-},
+	},
 }
 
 # Scheduled Tasks
@@ -431,6 +438,6 @@ scheduler_events = {
 	"monthly": [f"{_INV}.monthly_stock_count_reminder"],
 }
 
-app_logo_url = '/assets/custom_theme/images/aig_logo.png'
+app_logo_url = "/assets/custom_theme/images/aig_logo.png"
 
-website_context = {'splash_image': '/assets/custom_theme/images/aig_logo.png'}
+website_context = {"splash_image": "/assets/custom_theme/images/aig_logo.png"}
