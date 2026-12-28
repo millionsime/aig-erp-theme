@@ -76,7 +76,7 @@ def user(key):
 def create_users():
 	_guard()
 	made = []
-	for key, (first_name, roles, designation) in PEOPLE.items():
+	for key, (first_name, roles, _designation) in PEOPLE.items():
 		mail = email(key)
 		if frappe.db.exists("User", mail):
 			continue
@@ -151,9 +151,7 @@ def create_leave_allocations():
 		for leave_type in ("Annual", "Sick", "Maternity"):
 			if not frappe.db.exists("Leave Type", leave_type):
 				continue
-			exists = frappe.db.exists(
-				"Leave Allocation", {"employee": employee, "leave_type": leave_type}
-			)
+			exists = frappe.db.exists("Leave Allocation", {"employee": employee, "leave_type": leave_type})
 			if exists:
 				continue
 			doc = frappe.get_doc(
@@ -268,9 +266,7 @@ def create_all():
 def teardown():
 	_guard()
 	removed = {"users": 0, "employees": 0}
-	for doctype, filters in (
-		("Leave Allocation", {"employee": ("like", "%" + TAG)}),
-	):
+	for doctype, filters in (("Leave Allocation", {"employee": ("like", "%" + TAG)}),):
 		for name in frappe.get_all(doctype, filters=filters, pluck="name"):
 			try:
 				doc = frappe.get_doc(doctype, name)

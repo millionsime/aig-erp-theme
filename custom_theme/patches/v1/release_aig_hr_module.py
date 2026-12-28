@@ -16,6 +16,5 @@ def execute():
 	if frappe.db.get_value("Module Def", "AIG HR", "app_name") == "aig_hr":
 		return
 	for dt in ("Server Script", "Client Script"):
-		frappe.db.set_value(dt, {"module": "AIG HR"}, "module", "AIG Custom Theme",
-		                    update_modified=False)
+		frappe.db.set_value(dt, {"module": "AIG HR"}, "module", "AIG Custom Theme", update_modified=False)
 	frappe.db.delete("Module Def", {"name": "AIG HR"})

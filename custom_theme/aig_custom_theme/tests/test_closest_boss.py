@@ -70,22 +70,49 @@ def run():
 		"ceo_boss": guards.closest_boss_user(ceo),
 	}
 
-	out["cases"].append(_case("closest boss may approve", leader,
-							  "Pending Store Review", "Pending Enterprise Approval", emp, False))
-	out["cases"].append(_case("wrong user blocked", head,
-							  "Pending Store Review", "Pending Enterprise Approval", emp, True))
-	out["cases"].append(_case("no boss on record falls back", head,
-							  "Pending Enterprise Approval", "Approved", ceo, False))
-	out["cases"].append(_case("requester cannot approve own", emp,
-							  "Pending Store Review", "Pending Enterprise Approval", emp, True))
+	out["cases"].append(
+		_case(
+			"closest boss may approve",
+			leader,
+			"Pending Store Review",
+			"Pending Enterprise Approval",
+			emp,
+			False,
+		)
+	)
+	out["cases"].append(
+		_case("wrong user blocked", head, "Pending Store Review", "Pending Enterprise Approval", emp, True)
+	)
+	out["cases"].append(
+		_case("no boss on record falls back", head, "Pending Enterprise Approval", "Approved", ceo, False)
+	)
+	out["cases"].append(
+		_case(
+			"requester cannot approve own",
+			emp,
+			"Pending Store Review",
+			"Pending Enterprise Approval",
+			emp,
+			True,
+		)
+	)
 
 	frappe.db.set_single_value("AIG Minimum ERP Settings", "enable_closest_boss_guard", 0)
-	out["cases"].append(_case("toggle off allows role approver", head,
-							  "Pending Store Review", "Pending Enterprise Approval", emp, False))
+	out["cases"].append(
+		_case(
+			"toggle off allows role approver",
+			head,
+			"Pending Store Review",
+			"Pending Enterprise Approval",
+			emp,
+			False,
+		)
+	)
 	frappe.db.set_single_value("AIG Minimum ERP Settings", "enable_closest_boss_guard", 1)
 
-	out["cases"].append(_case("unrelated transition untouched", head,
-							  "Draft", "Pending Store Review", emp, False))
+	out["cases"].append(
+		_case("unrelated transition untouched", head, "Draft", "Pending Store Review", emp, False)
+	)
 
 	out["passed"] = sum(1 for c in out["cases"] if c["result"] == "PASS")
 	out["failed"] = sum(1 for c in out["cases"] if c["result"] == "FAIL")

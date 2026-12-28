@@ -216,7 +216,6 @@ def require_store_manager_for_reconciliation(doc, method=None):
 	)
 
 
-
 # ---------------------------------------------------------------- closest boss
 # States whose *exit* is an approval decision on a Material Request.
 CLOSEST_BOSS_STATES = ("Pending Store Review", "Pending Enterprise Approval")
@@ -297,6 +296,7 @@ def enforce_closest_boss(doc, method=None):
 			frappe.PermissionError,
 		)
 
+
 # ------------------------------------------------------------------ notifications
 def _notify(user, subject, message, document_type=None, document_name=None):
 	"""One Notification Log row per user/subject per day -- the dedupe key."""
@@ -368,8 +368,7 @@ def daily_reorder_alerts():
 			continue
 		subject = _("AIG low stock: {0} at {1}").format(row.item, row.warehouse)
 		message = _(
-			"{0} is at {1} in {2}; the reorder level is {3}. Raise a Model 19 request "
-			"if more is needed."
+			"{0} is at {1} in {2}; the reorder level is {3}. Raise a Model 19 request if more is needed."
 		).format(row.item, row.qty, row.warehouse, row.level)
 		for user in recipients:
 			if _notify(user, subject, message, "Item", row.item):

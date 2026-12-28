@@ -10,8 +10,8 @@ LOG = []
 
 
 def log(what, detail):
-    LOG.append(f"{what}: {detail}")
-    print(f"### {what}: {detail}")
+	LOG.append(f"{what}: {detail}")
+	print(f"### {what}: {detail}")
 
 
 THREE_WAY_V2 = """# AIG Three-Way Match (Payment Entry, Before Submit) - v2
@@ -70,20 +70,20 @@ log("UPDATE", "Server Script AIG - Payment Three-Way Match -> v2 (Model 19 via P
 
 
 def ensure_perm(dt, role, **flags):
-    row_name = frappe.db.get_value("Custom DocPerm", {"dt": dt, "role": role, "permlevel": 0})
-    if not row_name:
-        print(f"!! no base perm row for {dt}/{role}")
-        return
-    doc = frappe.get_doc("Custom DocPerm", row_name)
-    changed = False
-    for k, v in flags.items():
-        if getattr(doc, k) != v:
-            setattr(doc, k, v)
-            changed = True
-    if changed:
-        doc.flags.ignore_permissions = True
-        doc.save(ignore_permissions=True)
-        log("UPDATE", f"DocPerm {dt}/{role}: {flags}")
+	row_name = frappe.db.get_value("Custom DocPerm", {"dt": dt, "role": role, "permlevel": 0})
+	if not row_name:
+		print(f"!! no base perm row for {dt}/{role}")
+		return
+	doc = frappe.get_doc("Custom DocPerm", row_name)
+	changed = False
+	for k, v in flags.items():
+		if getattr(doc, k) != v:
+			setattr(doc, k, v)
+			changed = True
+	if changed:
+		doc.flags.ignore_permissions = True
+		doc.save(ignore_permissions=True)
+		log("UPDATE", f"DocPerm {dt}/{role}: {flags}")
 
 
 ensure_perm("Purchase Order", "AIG Procurement Officer", submit=1)

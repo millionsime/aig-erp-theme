@@ -2,6 +2,7 @@
 
 import base64
 import os
+
 import frappe
 from frappe.utils import money_in_words
 
@@ -50,7 +51,10 @@ def aig_in_words(amount, currency=None) -> str:
 
 def aig_company_bank(company: str) -> dict:
 	"""The company's default bank account, for 'pay to' lines on invoices."""
-	row = frappe.db.get_value("Bank Account", {"company": company, "is_company_account": 1,
-		"is_default": 1, "disabled": 0}, ["bank", "account_name", "bank_account_no", "branch_code"],
-		as_dict=True)
+	row = frappe.db.get_value(
+		"Bank Account",
+		{"company": company, "is_company_account": 1, "is_default": 1, "disabled": 0},
+		["bank", "account_name", "bank_account_no", "branch_code"],
+		as_dict=True,
+	)
 	return row or {}
