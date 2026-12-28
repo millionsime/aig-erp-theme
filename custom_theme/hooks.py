@@ -43,13 +43,13 @@ AIG_ROLES = [
 	"AIG Team Leader",
 ]
 
-app_include_css = "/assets/custom_theme/css/custom_theme.css?v=2"
-app_include_js = "/assets/custom_theme/js/aig_desk.js?v=2"
+app_include_css = '/assets/custom_theme/css/custom_theme.css?v=20261228-160-1'
+app_include_js = '/assets/custom_theme/js/aig_desk.js?v=20261228-160-1'
 
 # Auth pages (login, forgot password, etc.)
 # Bump ?v= when changing these assets so browsers drop their cached copy.
-web_include_css = "/assets/custom_theme/css/aig_login.css?v=5"
-web_include_js = "/assets/custom_theme/js/aig_login.js?v=4"
+web_include_css = '/assets/custom_theme/css/aig_login.css?v=20261228-070-1'
+web_include_js = '/assets/custom_theme/js/aig_login.js?v=20261227-025-1'
 
 # AIG configuration fixtures (2026-09-28): everything the site carried only in
 # its DB is exported here via `bench --site frontend export-fixtures` and
@@ -430,3 +430,7 @@ scheduler_events = {
 	"daily": [f"{_INV}.daily_reorder_alerts"],
 	"monthly": [f"{_INV}.monthly_stock_count_reminder"],
 }
+
+app_logo_url = '/assets/custom_theme/images/aig_logo.png'
+
+website_context = {'splash_image': '/assets/custom_theme/images/aig_logo.png'}
