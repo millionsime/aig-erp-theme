@@ -6,15 +6,15 @@
 #    Draft->pending transition performs the doc submission.
 import frappe
 
-LOG = []
 
+def run():
+	LOG = []
 
-def log(what, detail):
-    LOG.append(f"{what}: {detail}")
-    print(f"### {what}: {detail}")
+	def log(what, detail):
+		LOG.append(f"{what}: {detail}")
+		print(f"### {what}: {detail}")
 
-
-THREE_WAY_V2 = """# AIG Three-Way Match (Payment Entry, Before Submit) - v2
+	THREE_WAY_V2 = """# AIG Three-Way Match (Payment Entry, Before Submit) - v2
 # Checks, in order:
 # 1) payment_type must be Pay
 # 2) at least one Purchase Order reference (allocated > 0)
@@ -62,32 +62,29 @@ for po in po_names:
         frappe.throw("AIG Three-Way Match failed: no submitted Purchase Receipt (Model 19) for Purchase Order {0}.".format(po))
 """
 
-ss = frappe.get_doc("Server Script", "AIG - Payment Three-Way Match")
-ss.script = THREE_WAY_V2
-ss.flags.ignore_permissions = True
-ss.save(ignore_permissions=True)
-log("UPDATE", "Server Script AIG - Payment Three-Way Match -> v2 (Model 19 via PR Items)")
+	ss = frappe.get_doc("Server Script", "AIG - Payment Three-Way Match")
+	ss.script = THREE_WAY_V2
+	ss.flags.ignore_permissions = True
+	ss.save(ignore_permissions=True)
+	log("UPDATE", "Server Script AIG - Payment Three-Way Match -> v2 (Model 19 via PR Items)")
 
+	def ensure_perm(dt, role, **flags):
+		row_name = frappe.db.get_value("Custom DocPerm", {"dt": dt, "role": role, "permlevel": 0})
+		if not row_name:
+			print(f"!! no base perm row for {dt}/{role}")
+			return
+		doc = frappe.get_doc("Custom DocPerm", row_name)
+		changed = False
+		for k, v in flags.items():
+			if getattr(doc, k) != v:
+				setattr(doc, k, v)
+				changed = True
+		if changed:
+			doc.flags.ignore_permissions = True
+			doc.save(ignore_permissions=True)
+			log("UPDATE", f"DocPerm {dt}/{role}: {flags}")
 
-def ensure_perm(dt, role, **flags):
-    row_name = frappe.db.get_value("Custom DocPerm", {"dt": dt, "role": role, "permlevel": 0})
-    if not row_name:
-        print(f"!! no base perm row for {dt}/{role}")
-        return
-    doc = frappe.get_doc("Custom DocPerm", row_name)
-    changed = False
-    for k, v in flags.items():
-        if getattr(doc, k) != v:
-            setattr(doc, k, v)
-            changed = True
-    if changed:
-        doc.flags.ignore_permissions = True
-        doc.save(ignore_permissions=True)
-        log("UPDATE", f"DocPerm {dt}/{role}: {flags}")
+	ensure_perm("Purchase Order", "AIG Procurement Officer", submit=1)
+	ensure_perm("Payment Entry", "AIG Finance", submit=1)
 
-
-ensure_perm("Purchase Order", "AIG Procurement Officer", submit=1)
-ensure_perm("Payment Entry", "AIG Finance", submit=1)
-
-frappe.db.commit()
-print(f"STEP04_COMPLETE {len(LOG)} actions")
+	print(f"STEP04_COMPLETE {len(LOG)} actions")

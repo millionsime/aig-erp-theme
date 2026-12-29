@@ -22,55 +22,55 @@ APPROVED_STATE = "Approved"
 
 
 def _owner_is_approver(doc):
-    # owner of the Leave Application is the applying employee's user
-    return doc.leave_approver == doc.owner
+	# owner of the Leave Application is the applying employee's user
+	return doc.leave_approver == doc.owner
 
 
 def validate(doc, method=None):
-    user = frappe.session.user
+	user = frappe.session.user
 
-    if _owner_is_approver(doc):
-        frappe.throw(
-            _("AIG: self-approval is not allowed - '{0}' is both applicant "
-              "and Leave Approver.").format(user),
-            frappe.PermissionError,
-        )
+	if _owner_is_approver(doc):
+		frappe.throw(
+			_("AIG: self-approval is not allowed - '{0}' is both applicant and Leave Approver.").format(user),
+			frappe.PermissionError,
+		)
 
-    if doc.is_new():
-        return
+	if doc.is_new():
+		return
 
-    # state-transition interception (workflow actions save through here)
-    new_state = doc.get("workflow_state")
-    if not new_state or new_state == "Draft":
-        return
+	# state-transition interception (workflow actions save through here)
+	new_state = doc.get("workflow_state")
+	if not new_state or new_state == "Draft":
+		return
 
-    old_state = frappe.db.get_value("Leave Application", doc.name, "workflow_state")
-    if old_state == new_state:
-        return  # ordinary field edit, transition engine handles approval rules
+	old_state = frappe.db.get_value("Leave Application", doc.name, "workflow_state")
+	if old_state == new_state:
+		return  # ordinary field edit, transition engine handles approval rules
 
-    if old_state == CLOSEST_BOSS_STATE and user != "Administrator":
-        ceo_ok = _ceo_path(doc, user, new_state)
-        boss_ok = user == doc.leave_approver
-        if not (boss_ok or ceo_ok):
-            frappe.throw(
-                _("AIG: only the application's closest boss ({0}) may approve "
-                  "at 'Pending Closest Boss'.").format(doc.leave_approver),
-                frappe.PermissionError,
-            )
-        # closest boss cannot approve their own application (already guaranteed
-        # above via owner check, kept explicit here for workflow-fixture drift)
-        if boss_ok and _owner_is_approver(doc):
-            frappe.throw(_("AIG: self-approval is not allowed."), frappe.PermissionError)
+	if old_state == CLOSEST_BOSS_STATE and user != "Administrator":
+		ceo_ok = _ceo_path(doc, user, new_state)
+		boss_ok = user == doc.leave_approver
+		if not (boss_ok or ceo_ok):
+			frappe.throw(
+				_(
+					"AIG: only the application's closest boss ({0}) may approve at 'Pending Closest Boss'."
+				).format(doc.leave_approver),
+				frappe.PermissionError,
+			)
+		# closest boss cannot approve their own application (already guaranteed
+		# above via owner check, kept explicit here for workflow-fixture drift)
+		if boss_ok and _owner_is_approver(doc):
+			frappe.throw(_("AIG: self-approval is not allowed."), frappe.PermissionError)
 
 
 def _ceo_path(doc, user, new_state):
-    """HR Director's own leave: the CEO is their closest boss and their
-    approval goes straight to Approved."""
-    if new_state != APPROVED_STATE:
-        return False
-    applicant = frappe.db.get_value("Employee", {"user_id": doc.owner}, "name")
-    if not applicant:
-        return False
-    # the applicant (not the approver) must be an HR Director; the actor must be the CEO
-    applicant_user = doc.owner
-    return "AIG HR Director" in frappe.get_roles(applicant_user) and "AIG CEO" in frappe.get_roles(user)
+	"""HR Director's own leave: the CEO is their closest boss and their
+	approval goes straight to Approved."""
+	if new_state != APPROVED_STATE:
+		return False
+	applicant = frappe.db.get_value("Employee", {"user_id": doc.owner}, "name")
+	if not applicant:
+		return False
+	# the applicant (not the approver) must be an HR Director; the actor must be the CEO
+	applicant_user = doc.owner
+	return "AIG HR Director" in frappe.get_roles(applicant_user) and "AIG CEO" in frappe.get_roles(user)
