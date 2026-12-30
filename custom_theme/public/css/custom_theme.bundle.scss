@@ -4,22 +4,39 @@
 :root,
 [data-theme="light"],
 [data-theme-mode="light"] {
-	--sf-sidebar-bg: #fafafa;
+	--sf-sidebar-bg: #32476f;
+	--sf-sidebar-fg: #e6ecf5;
+	--sf-sidebar-fg-muted: #b8c7de;
+	--sf-sidebar-fg-strong: #ffffff;
+	--sf-sidebar-accent: rgba(255, 255, 255, 0.12);
+	--sf-sidebar-accent-fg: #ffffff;
+	--sf-sidebar-active-bg: rgba(255, 255, 255, 0.18);
+	--sf-sidebar-border: rgba(255, 255, 255, 0.16);
+	--sf-sidebar-edge-border: #253759;
+	--sf-sidebar-ring: #bfdbfe;
+	--sf-popover-bg: #ffffff;
+	--sf-sidebar-current-width: 256px;
+}
+
+.sf-dropdown-popover,
+.sf-rail-flyout {
 	--sf-sidebar-fg: #3f3f46;
 	--sf-sidebar-fg-muted: #71717a;
 	--sf-sidebar-fg-strong: #18181b;
 	--sf-sidebar-accent: #f4f4f5;
 	--sf-sidebar-accent-fg: #18181b;
-	--sf-sidebar-active-bg: #ffffff;
+	--sf-sidebar-active-bg: #eef2f8;
 	--sf-sidebar-border: #e4e4e7;
-	--sf-sidebar-edge-border: #d4d4d8;
-	--sf-sidebar-ring: #18181b;
+	--sf-sidebar-ring: #32476f;
 	--sf-popover-bg: #ffffff;
-	--sf-sidebar-current-width: 256px;
 }
 
 [data-theme="dark"],
-[data-theme-mode="dark"] {
+[data-theme-mode="dark"],
+[data-theme="dark"] .sf-dropdown-popover,
+[data-theme-mode="dark"] .sf-dropdown-popover,
+[data-theme="dark"] .sf-rail-flyout,
+[data-theme-mode="dark"] .sf-rail-flyout {
 	--sf-sidebar-bg: #18181b;
 	--sf-sidebar-fg: #d4d4d8;
 	--sf-sidebar-fg-muted: #a1a1aa;
@@ -35,7 +52,11 @@
 
 @media (prefers-color-scheme: dark) {
 	html[data-theme="automatic"],
-	html[data-theme-mode="automatic"] {
+	html[data-theme-mode="automatic"],
+	html[data-theme="automatic"] .sf-dropdown-popover,
+	html[data-theme-mode="automatic"] .sf-dropdown-popover,
+	html[data-theme="automatic"] .sf-rail-flyout,
+	html[data-theme-mode="automatic"] .sf-rail-flyout {
 		--sf-sidebar-bg: #18181b;
 		--sf-sidebar-fg: #d4d4d8;
 		--sf-sidebar-fg-muted: #a1a1aa;
