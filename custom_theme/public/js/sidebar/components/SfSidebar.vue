@@ -5,7 +5,6 @@
 		:data-state="isCollapsed && !isMobile ? 'collapsed' : 'expanded'"
 		:data-mobile-open="mobileOpen ? 'true' : 'false'"
 	>
-
 		<div
 			v-if="isMobile && mobileOpen"
 			class="sf-fixed sf-inset-0 sf-z-[1040] sf-bg-black/50 sf-backdrop-blur-[1px] sf-transition-opacity"
@@ -22,7 +21,6 @@
 			role="navigation"
 			:aria-label="__('Primary Sidebar Navigation')"
 		>
-
 			<header class="sf-sidebar-header sf-shrink-0 sf-p-2 sf-pb-1">
 				<div class="sf-flex sf-items-center sf-gap-1">
 					<SfUserMenu
@@ -58,7 +56,11 @@
 							? 'sf-h-9 sf-w-9 sf-mx-auto sf-justify-center sf-p-0'
 							: 'sf-h-8 sf-gap-2.5 sf-px-2.5 sf-text-[13px]'
 					"
-					:title="effectiveCollapsed ? `${__('Search')} (${isMac ? '⌘K' : 'Ctrl+K'})` : undefined"
+					:title="
+						effectiveCollapsed
+							? `${__('Search')} (${isMac ? '⌘K' : 'Ctrl+K'})`
+							: undefined
+					"
 					:aria-label="__('Search')"
 					@click="handleSearch"
 				>
@@ -112,7 +114,9 @@
 				</button>
 			</div>
 
-			<div class="sf-sidebar-content sf-flex-1 sf-min-h-0 sf-overflow-y-auto sf-px-2 sf-py-2">
+			<div
+				class="sf-sidebar-content sf-flex-1 sf-min-h-0 sf-overflow-y-auto sf-px-2 sf-py-2"
+			>
 				<nav v-if="items.length > 0" class="sf-w-full">
 					<ul class="sf-m-0 sf-list-none sf-p-0 sf-space-y-0.5">
 						<SfSidebarNode
@@ -164,16 +168,17 @@
 				</div>
 			</div>
 
-			<footer
-				v-if="!isMobile"
-				class="sf-sidebar-footer sf-shrink-0 sf-p-2"
-			>
+			<footer v-if="!isMobile" class="sf-sidebar-footer sf-shrink-0 sf-p-2">
 				<button
 					type="button"
 					class="sf-collapse-btn sf-flex sf-h-8 sf-w-full sf-items-center sf-rounded-md sf-border-0 sf-bg-transparent sf-text-sidebar-muted hover:sf-bg-sidebar-accent hover:sf-text-sidebar-strong sf-transition-colors sf-cursor-pointer"
-					:class="effectiveCollapsed ? 'sf-justify-center sf-px-0' : 'sf-gap-2 sf-px-2.5'"
+					:class="
+						effectiveCollapsed ? 'sf-justify-center sf-px-0' : 'sf-gap-2 sf-px-2.5'
+					"
 					:title="effectiveCollapsed ? __('Expand sidebar') : __('Collapse sidebar')"
-					:aria-label="effectiveCollapsed ? __('Expand sidebar') : __('Collapse sidebar')"
+					:aria-label="
+						effectiveCollapsed ? __('Expand sidebar') : __('Collapse sidebar')
+					"
 					:aria-pressed="effectiveCollapsed ? 'true' : 'false'"
 					@click="toggleCollapsed"
 				>
@@ -200,7 +205,11 @@
 			<button
 				type="button"
 				class="sf-mobile-nav-btn sf-flex sf-flex-1 sf-flex-col sf-items-center sf-justify-center sf-gap-0.5 sf-h-14 sf-border-0 sf-bg-transparent sf-cursor-pointer sf-transition-colors"
-				:class="isHomeRoute && !mobileOpen ? 'sf-text-sidebar-strong sf-font-semibold' : 'sf-text-sidebar-muted'"
+				:class="
+					isHomeRoute && !mobileOpen
+						? 'sf-text-sidebar-strong sf-font-semibold'
+						: 'sf-text-sidebar-muted'
+				"
 				:aria-label="__('Home')"
 				@click="goHomeMobile"
 			>
@@ -249,7 +258,11 @@
 			<button
 				type="button"
 				class="sf-mobile-nav-btn sf-flex sf-flex-1 sf-flex-col sf-items-center sf-justify-center sf-gap-0.5 sf-h-14 sf-border-0 sf-bg-transparent sf-cursor-pointer sf-transition-colors"
-				:class="mobileOpen ? 'sf-text-sidebar-strong sf-font-semibold' : 'sf-text-sidebar-muted'"
+				:class="
+					mobileOpen
+						? 'sf-text-sidebar-strong sf-font-semibold'
+						: 'sf-text-sidebar-muted'
+				"
 				:aria-label="__('Menu')"
 				:aria-expanded="mobileOpen ? 'true' : 'false'"
 				@click="toggleMobile"
@@ -258,7 +271,8 @@
 				<span class="sf-text-[10px] sf-leading-tight">{{ __("Menu") }}</span>
 			</button>
 		</nav>
-	</div></template>
+	</div>
+</template>
 
 <script setup>
 import { computed, onBeforeUnmount, onMounted, reactive, ref, watch } from "vue";
@@ -294,7 +308,9 @@ const isMobile = ref(window.innerWidth < MOBILE_BREAKPOINT_PX);
 const mobileOpen = ref(false);
 const unreadNotifications = ref(window.frappe?.boot?.notification_unread_count || 0);
 
-const isMac = computed(() => /Mac|iPhone|iPad|iPod/i.test(navigator.platform || navigator.userAgent || ""));
+const isMac = computed(() =>
+	/Mac|iPhone|iPad|iPod/i.test(navigator.platform || navigator.userAgent || "")
+);
 
 const settings = computed(() => ({
 	brand_title: "",
@@ -321,7 +337,9 @@ const userProfile = computed(() => ({
 const userMenuItems = computed(() => payload.value.user_menu || []);
 const items = computed(() => payload.value.items || []);
 const canEditSidebar = computed(() =>
-	Boolean(payload.value.developer_mode && userProfile.value.can_manage_sidebar && !isMobile.value)
+	Boolean(
+		payload.value.developer_mode && userProfile.value.can_manage_sidebar && !isMobile.value
+	)
 );
 
 const isHomeRoute = computed(() => {
@@ -334,9 +352,7 @@ function readStoredCollapsed() {
 		const saved = localStorage.getItem(COLLAPSE_STORAGE_KEY);
 		if (saved === "1") return true;
 		if (saved === "0") return false;
-	} catch {
-
-	}
+	} catch {}
 	return Boolean(settings.value.default_collapsed);
 }
 
@@ -350,9 +366,7 @@ function loadOpenMap() {
 			const parsed = JSON.parse(raw);
 			if (parsed && typeof parsed === "object") return parsed;
 		}
-	} catch {
-
-	}
+	} catch {}
 	return {};
 }
 
@@ -361,9 +375,7 @@ const openMap = reactive(loadOpenMap());
 function saveOpenMap() {
 	try {
 		localStorage.setItem(OPEN_NODES_STORAGE_KEY, JSON.stringify(openMap));
-	} catch {
-
-	}
+	} catch {}
 }
 
 const activeNodeId = computed(() => findBestActiveNodeId(items.value, currentPath.value));
@@ -410,7 +422,10 @@ const asideStyle = computed(() => {
 
 function syncBodyLayoutState() {
 	if (isHiddenForRoute.value) {
-		document.body.classList.remove("custom-theme-sidebar-enabled", "custom-theme-mobile-nav-active");
+		document.body.classList.remove(
+			"custom-theme-sidebar-enabled",
+			"custom-theme-mobile-nav-active"
+		);
 		document.documentElement.style.setProperty("--sf-sidebar-current-width", "0px");
 		return;
 	}
@@ -422,7 +437,9 @@ function syncBodyLayoutState() {
 	document.body.classList.toggle("custom-theme-mobile-nav-active", isMobile.value);
 }
 
-watch([currentWidthPx, effectiveCollapsed, isMobile, isHiddenForRoute], syncBodyLayoutState, { immediate: true });
+watch([currentWidthPx, effectiveCollapsed, isMobile, isHiddenForRoute], syncBodyLayoutState, {
+	immediate: true,
+});
 
 function toggleCollapsed() {
 	if (isMobile.value) {
@@ -432,9 +449,7 @@ function toggleCollapsed() {
 	isCollapsed.value = !isCollapsed.value;
 	try {
 		localStorage.setItem(COLLAPSE_STORAGE_KEY, isCollapsed.value ? "1" : "0");
-	} catch {
-
-	}
+	} catch {}
 }
 
 function openSidebar() {
@@ -444,9 +459,7 @@ function openSidebar() {
 		isCollapsed.value = false;
 		try {
 			localStorage.setItem(COLLAPSE_STORAGE_KEY, "0");
-		} catch {
-
-		}
+		} catch {}
 	}
 }
 
@@ -457,9 +470,7 @@ function closeSidebar() {
 		isCollapsed.value = true;
 		try {
 			localStorage.setItem(COLLAPSE_STORAGE_KEY, "1");
-		} catch {
-
-		}
+		} catch {}
 	}
 }
 
@@ -522,7 +533,6 @@ function openSidebarManager() {
 	navigateTo("/app/sf-sidebar-item/view/tree");
 	if (isMobile.value) closeMobile();
 }
-
 
 const dragState = reactive({
 	draggingId: null,
@@ -608,7 +618,6 @@ async function handleDropNode({ targetId }) {
 	}
 }
 
-
 let broadcastChannel = null;
 let refreshTimer = null;
 let refreshSeq = 0;
@@ -616,9 +625,7 @@ let refreshSeq = 0;
 function broadcastSidebarChanged() {
 	try {
 		broadcastChannel?.postMessage({ type: "updated", ts: Date.now() });
-	} catch {
-
-	}
+	} catch {}
 }
 
 async function refreshConfig() {
@@ -671,9 +678,7 @@ function handleKeyDown(e) {
 	if ((e.metaKey || e.ctrlKey) && !e.shiftKey && !e.altKey && e.key.toLowerCase() === "b") {
 		const tag = (document.activeElement?.tagName || "").toLowerCase();
 		const isEditable =
-			tag === "input" ||
-			tag === "textarea" ||
-			document.activeElement?.isContentEditable;
+			tag === "input" || tag === "textarea" || document.activeElement?.isContentEditable;
 		if (!isEditable) {
 			e.preventDefault();
 			toggleCollapsed();
@@ -739,9 +744,7 @@ onBeforeUnmount(() => {
 	if (broadcastChannel) {
 		try {
 			broadcastChannel.close();
-		} catch {
-
-		}
+		} catch {}
 		broadcastChannel = null;
 	}
 });

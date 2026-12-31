@@ -14,7 +14,9 @@ frappe.ui.form.on("SF Sidebar Settings", {
 			frm.dashboard.set_headline_alert(
 				frappe.boot?.developer_mode
 					? __("You are restricted from modifying Sidebar Settings.")
-					: __("Sidebar editing is disabled in production. Enable Developer Mode to customize the sidebar."),
+					: __(
+							"Sidebar editing is disabled in production. Enable Developer Mode to customize the sidebar."
+					  ),
 				"orange"
 			);
 			return;

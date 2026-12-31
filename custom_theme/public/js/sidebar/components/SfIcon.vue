@@ -22,7 +22,8 @@
 		:stroke-width="strokeWidth"
 		class="sf-shrink-0 sf-opacity-60"
 		aria-hidden="true"
-	/></template>
+	/>
+</template>
 
 <script setup>
 import { computed } from "vue";
@@ -345,7 +346,6 @@ const frappeSpriteHref = computed(() => {
 	if (resolvedComponent.value || !rawTrimmedName.value) return "";
 	if (!SAFE_ICON_RE.test(rawTrimmedName.value)) return "";
 
-
 	if (typeof document !== "undefined") {
 		if (document.getElementById(`icon-${rawTrimmedName.value}`)) {
 			return `#icon-${rawTrimmedName.value}`;
@@ -357,7 +357,6 @@ const frappeSpriteHref = computed(() => {
 			return `#es-line-${normalizedName.value}`;
 		}
 	}
-
 
 	return `#icon-${rawTrimmedName.value}`;
 });

@@ -20,7 +20,9 @@ def validate_safe_url(url: str | None, field_label: str = "URL") -> str:
 		return ""
 
 	if cleaned.startswith("//") or any(ord(ch) < 32 for ch in cleaned):
-		frappe.throw(_("{0} must be a valid relative path (starting with /) or http(s) URL.").format(field_label))
+		frappe.throw(
+			_("{0} must be a valid relative path (starting with /) or http(s) URL.").format(field_label)
+		)
 
 	if cleaned.startswith("/"):
 		return cleaned
@@ -28,9 +30,9 @@ def validate_safe_url(url: str | None, field_label: str = "URL") -> str:
 	parsed = urlparse(cleaned)
 	if parsed.scheme.lower() not in SAFE_URL_SCHEMES or not parsed.netloc:
 		frappe.throw(
-			_("{0} has an unsupported or unsafe scheme. Use a relative path (/app/...) or http(s):// URL.").format(
-				field_label
-			)
+			_(
+				"{0} has an unsupported or unsafe scheme. Use a relative path (/app/...) or http(s):// URL."
+			).format(field_label)
 		)
 
 	return cleaned
@@ -40,10 +42,7 @@ class SFSidebarItem(NestedSet):
 	nsm_parent_field = "parent_sf_sidebar_item"
 
 	def _is_bulk_sync(self) -> bool:
-		return bool(
-			getattr(frappe.flags, "in_fixtures", False)
-			or getattr(frappe.flags, "in_import", False)
-		)
+		return bool(getattr(frappe.flags, "in_fixtures", False) or getattr(frappe.flags, "in_import", False))
 
 	def _check_manager_permission(self):
 		if (
@@ -115,7 +114,9 @@ class SFSidebarItem(NestedSet):
 				frappe.throw(_("Cannot move a sidebar item under one of its own descendants."))
 
 		if not parent.is_group:
-			frappe.db.set_value("SF Sidebar Item", self.parent_sf_sidebar_item, "is_group", 1, update_modified=False)
+			frappe.db.set_value(
+				"SF Sidebar Item", self.parent_sf_sidebar_item, "is_group", 1, update_modified=False
+			)
 
 	def _validate_destination(self):
 		if self.item_type != "Link":
@@ -228,7 +229,9 @@ def add_node():
 
 	doc = frappe.new_doc("SF Sidebar Item")
 	doc.label = args.get("label")
-	doc.item_type = args.get("item_type") or ("Group" if frappe.utils.cint(args.get("is_group")) and not args.get("link_type") else "Link")
+	doc.item_type = args.get("item_type") or (
+		"Group" if frappe.utils.cint(args.get("is_group")) and not args.get("link_type") else "Link"
+	)
 	doc.is_group = frappe.utils.cint(args.get("is_group"))
 	doc.parent_sf_sidebar_item = args.parent_sf_sidebar_item
 	doc.icon = args.get("icon") or ""

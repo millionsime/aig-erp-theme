@@ -11,7 +11,7 @@
 				:depth="depth"
 				@select="$emit('select', $event)"
 			/>
-</template>
+		</template>
 
 		<div v-else class="sf-w-full">
 			<div
@@ -117,7 +117,9 @@ const props = defineProps({
 
 const emit = defineEmits(["select"]);
 
-const hasChildren = computed(() => Array.isArray(props.node.children) && props.node.children.length > 0);
+const hasChildren = computed(
+	() => Array.isArray(props.node.children) && props.node.children.length > 0
+);
 const isActive = computed(() => props.node.id === props.activeId);
 const expanded = ref(true);
 

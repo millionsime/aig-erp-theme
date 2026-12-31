@@ -27,7 +27,11 @@ function isSetupComplete() {
 function isLoggedInDeskUser() {
 	const user = frappe.boot?.user?.name || frappe.session?.user;
 	if (!user || user === "Guest") return false;
-	if (frappe.boot?.user?.user_type && frappe.boot.user.user_type !== "System User" && user !== "Administrator") {
+	if (
+		frappe.boot?.user?.user_type &&
+		frappe.boot.user.user_type !== "System User" &&
+		user !== "Administrator"
+	) {
 		return false;
 	}
 	return true;
@@ -66,10 +70,14 @@ function patchFrappeSidebarApi() {
 		window.custom_theme?.sidebar?.close?.();
 	};
 
-	if (typeof coreSidebar.add_standard_items === "function" && !coreSidebar.standard_items_setup) {
+	if (
+		typeof coreSidebar.add_standard_items === "function" &&
+		!coreSidebar.standard_items_setup
+	) {
 		try {
 			coreSidebar.setup_notifications?.();
-		} catch {
+		} catch (e) {
+			void e;
 		}
 	}
 

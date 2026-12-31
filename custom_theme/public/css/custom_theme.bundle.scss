@@ -1,6 +1,5 @@
 @import "./custom_theme_tailwind";
 
-
 :root,
 [data-theme="light"],
 [data-theme-mode="light"] {
@@ -71,7 +70,6 @@
 	}
 }
 
-
 body.custom-theme-sidebar-enabled {
 	display: flex !important;
 	flex-direction: row !important;
@@ -98,7 +96,6 @@ body.custom-theme-sidebar-enabled > .main-section {
 	overflow-y: auto;
 	overflow-x: hidden;
 }
-
 
 body.custom-theme-sidebar-enabled #desk-dock,
 body.custom-theme-sidebar-enabled .dock,
@@ -131,7 +128,6 @@ body.custom-theme-sidebar-enabled .body-sidebar-container > .sidebar-panel {
 	z-index: 1028 !important;
 }
 
-
 body.custom-theme-sidebar-enabled .desk-sidebar,
 body.custom-theme-sidebar-enabled .standard-sidebar-section,
 body.custom-theme-sidebar-enabled .workspace-sidebar,
@@ -145,11 +141,18 @@ body.custom-theme-sidebar-enabled[data-route^="Workspaces"] .layout-main-section
 	max-width: 100% !important;
 }
 
-
 #custom-theme-sidebar-root,
 .sf-dropdown-popover,
 .sf-rail-flyout {
-	font-family: var(--font-stack, -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif);
+	font-family: var(
+		--font-stack,
+		-apple-system,
+		BlinkMacSystemFont,
+		"Inter",
+		"Segoe UI",
+		Roboto,
+		sans-serif
+	);
 	box-sizing: border-box;
 	border-width: 0;
 	border-style: solid;
@@ -192,7 +195,8 @@ body.custom-theme-sidebar-enabled[data-route^="Workspaces"] .layout-main-section
 	height: 100vh;
 	height: 100dvh;
 	border-right: 1px solid var(--sf-sidebar-edge-border) !important;
-	transition: width 200ms cubic-bezier(0.4, 0, 0.2, 1), transform 220ms cubic-bezier(0.4, 0, 0.2, 1);
+	transition: width 200ms cubic-bezier(0.4, 0, 0.2, 1),
+		transform 220ms cubic-bezier(0.4, 0, 0.2, 1);
 	will-change: width, transform;
 }
 
@@ -215,7 +219,6 @@ body.custom-theme-sidebar-enabled[data-route^="Workspaces"] .layout-main-section
 	transform: translateX(0);
 }
 
-
 .sf-mobile-bottom-nav {
 	padding-bottom: env(safe-area-inset-bottom, 0px);
 	box-shadow: 0 -1px 8px rgba(0, 0, 0, 0.06);
@@ -234,7 +237,6 @@ body.custom-theme-sidebar-enabled[data-route^="Workspaces"] .layout-main-section
 		padding-bottom: calc(56px + env(safe-area-inset-bottom, 0px)) !important;
 	}
 }
-
 
 .sf-sidebar-content {
 	scrollbar-width: thin;
@@ -262,7 +264,6 @@ body.custom-theme-sidebar-enabled[data-route^="Workspaces"] .layout-main-section
 	background-color: var(--sf-sidebar-border);
 }
 
-
 #custom-theme-sidebar-root button:focus-visible,
 #custom-theme-sidebar-root a:focus-visible,
 .sf-dropdown-popover button:focus-visible,
@@ -272,7 +273,6 @@ body.custom-theme-sidebar-enabled[data-route^="Workspaces"] .layout-main-section
 	outline: 2px solid var(--sf-sidebar-ring);
 	outline-offset: -2px;
 }
-
 
 .sf-menu-row.sf-drop-before::before,
 .sf-menu-row.sf-drop-after::after {
@@ -301,25 +301,22 @@ body.custom-theme-sidebar-enabled[data-route^="Workspaces"] .layout-main-section
 	background-color: var(--sf-sidebar-accent);
 }
 
-
 .sf-frappe-icon {
 	stroke: currentColor;
 	fill: none;
 	--icon-stroke: currentColor;
 }
 
-
 .codex-editor .codex-editor__redactor > .ce-block.sf-ws-hidden-block {
 	display: none !important;
 }
 
-
 .codex-editor:not(:has(.edit-mode)):not(:has([contenteditable="true"]))
 	.codex-editor__redactor
-	> .ce-block:has(> .ce-block__content > div:empty:not(.spacer):not(.ce-header):not(.ce-paragraph)) {
+	> .ce-block:has(> .ce-block__content
+		> div:empty:not(.spacer):not(.ce-header):not(.ce-paragraph)) {
 	display: none !important;
 }
-
 
 .sf-dropdown-popover,
 .sf-rail-flyout > div {
@@ -337,7 +334,6 @@ body.custom-theme-sidebar-enabled[data-route^="Workspaces"] .layout-main-section
 	}
 }
 
-
 html[dir="rtl"] .sf-sidebar {
 	border-right: 0 !important;
 	border-left: 1px solid var(--sf-sidebar-edge-border) !important;
@@ -352,7 +348,6 @@ html[dir="rtl"] .sf-sidebar-mobile {
 html[dir="rtl"] .sf-sidebar-mobile.sf-sidebar-mobile-open {
 	transform: translateX(0);
 }
-
 
 .sf-mobile-bottom-nav {
 	padding-bottom: env(safe-area-inset-bottom, 0px);
@@ -377,7 +372,6 @@ html[dir="rtl"] .body-sidebar-container > .sidebar-panel {
 	left: auto !important;
 	right: var(--sf-sidebar-current-width, 256px) !important;
 }
-
 
 @media print {
 	#custom-theme-sidebar-root,

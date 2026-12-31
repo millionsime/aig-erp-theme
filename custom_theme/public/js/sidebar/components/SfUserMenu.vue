@@ -5,14 +5,15 @@
 			class="sf-user-trigger sf-group sf-flex sf-w-full sf-items-center sf-gap-2.5 sf-rounded-lg sf-p-1.5 sf-text-left sf-transition-colors sf-cursor-pointer sf-border-0 sf-bg-transparent"
 			:class="[
 				collapsed ? 'sf-justify-center sf-p-1' : '',
-				isOpen ? 'sf-bg-sidebar-accent sf-text-sidebar-accent-foreground' : 'hover:sf-bg-sidebar-accent',
+				isOpen
+					? 'sf-bg-sidebar-accent sf-text-sidebar-accent-foreground'
+					: 'hover:sf-bg-sidebar-accent',
 			]"
 			:aria-expanded="isOpen ? 'true' : 'false'"
 			aria-haspopup="menu"
 			:title="collapsed ? `${user.full_name} (${user.email})` : undefined"
 			@click.stop="toggleMenu"
 		>
-
 			<div
 				class="sf-relative sf-flex sf-h-8 sf-w-8 sf-shrink-0 sf-items-center sf-justify-center sf-overflow-hidden sf-rounded-lg sf-border sf-border-sidebar-border sf-bg-sidebar-accent sf-text-xs sf-font-semibold sf-text-sidebar-strong"
 			>
@@ -52,7 +53,6 @@
 				:style="menuStyle"
 				@click.stop
 			>
-
 				<div class="sf-flex sf-items-center sf-gap-2.5 sf-px-2 sf-py-2">
 					<div
 						class="sf-flex sf-h-9 sf-w-9 sf-shrink-0 sf-items-center sf-justify-center sf-overflow-hidden sf-rounded-lg sf-border sf-border-sidebar-border sf-bg-sidebar-accent sf-text-xs sf-font-semibold sf-text-sidebar-strong"
@@ -67,7 +67,9 @@
 						<span v-else>{{ user.initials || "U" }}</span>
 					</div>
 					<div class="sf-grid sf-flex-1 sf-min-w-0 sf-leading-tight">
-						<span class="sf-truncate sf-text-[13px] sf-font-semibold sf-text-sidebar-strong">
+						<span
+							class="sf-truncate sf-text-[13px] sf-font-semibold sf-text-sidebar-strong"
+						>
 							{{ user.full_name }}
 						</span>
 						<span class="sf-truncate sf-text-[11px] sf-text-sidebar-muted">
@@ -96,7 +98,7 @@
 						</span>
 					</button>
 					<div class="sf-my-1 sf-h-px sf-bg-sidebar-border"></div>
-</template>
+				</template>
 
 				<template v-for="(item, idx) in menuItems" :key="idx">
 					<div
@@ -113,7 +115,11 @@
 						class="sf-menu-item sf-flex sf-w-full sf-items-center sf-gap-2 sf-rounded-md sf-px-2 sf-py-1.5 sf-text-[13px] sf-text-sidebar-foreground sf-no-underline hover:sf-bg-sidebar-accent hover:sf-text-sidebar-accent-foreground sf-transition-colors"
 						@click="handleRouteClick($event, item)"
 					>
-						<SfIcon :name="item.icon || 'arrow-up-right'" :size="15" class="sf-opacity-80" />
+						<SfIcon
+							:name="item.icon || 'arrow-up-right'"
+							:size="15"
+							class="sf-opacity-80"
+						/>
 						<span class="sf-flex-1 sf-truncate">{{ item.label }}</span>
 						<SfIcon
 							v-if="item.open_in_new_tab"
@@ -137,7 +143,7 @@
 						<SfIcon :name="item.icon || 'circle'" :size="15" class="sf-opacity-80" />
 						<span class="sf-flex-1 sf-text-left sf-truncate">{{ item.label }}</span>
 					</button>
-</template>
+				</template>
 			</div>
 		</Teleport>
 	</div>
@@ -192,7 +198,6 @@ function updatePosition() {
 	const isRtl = document.documentElement.dir === "rtl";
 
 	if (props.collapsed) {
-
 		const style = {
 			top: `${Math.max(8, rect.top)}px`,
 		};
@@ -203,7 +208,6 @@ function updatePosition() {
 		}
 		menuStyle.value = style;
 	} else {
-
 		const style = {
 			top: `${rect.bottom + 6}px`,
 			width: `${Math.max(236, Math.round(rect.width))}px`,

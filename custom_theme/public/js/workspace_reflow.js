@@ -24,11 +24,12 @@ function classifyBlock(blockEl) {
 		return { kind: "widget", empty: true };
 	}
 
-
-	if (firstChild.classList.contains("spacer") || content.querySelector(":scope > .widget.spacer")) {
+	if (
+		firstChild.classList.contains("spacer") ||
+		content.querySelector(":scope > .widget.spacer")
+	) {
 		return { kind: "spacer", empty: false };
 	}
-
 
 	const headerEl = firstChild.classList.contains("ce-header")
 		? firstChild
@@ -37,7 +38,6 @@ function classifyBlock(blockEl) {
 		const text = (headerEl.textContent || "").replace(/\u00a0/g, "").trim();
 		return { kind: "header", empty: !text };
 	}
-
 
 	const paraEl = firstChild.classList.contains("ce-paragraph")
 		? firstChild
@@ -48,20 +48,16 @@ function classifyBlock(blockEl) {
 		return { kind: "paragraph", empty: !text && !hasMedia };
 	}
 
-
 	const widgetEl = content.querySelector(".widget");
 	if (!widgetEl) {
-
 		const hasAnyContent =
 			firstChild.children.length > 0 || (firstChild.textContent || "").trim().length > 0;
 		return { kind: "widget", empty: !hasAnyContent };
 	}
 
-
 	if (widgetEl.style.display === "none" || blockEl.style.display === "none") {
 		return { kind: "widget", empty: true };
 	}
-
 
 	if (widgetEl.classList.contains("links-widget-box")) {
 		const links = widgetEl.querySelectorAll(".link-item");
@@ -81,7 +77,9 @@ function updateShortcutDividers(redactor) {
 			el.style.display !== "none"
 	);
 
-	const visibleShortcuts = visibleBlocks.filter((el) => el.querySelector(".shortcut-widget-box"));
+	const visibleShortcuts = visibleBlocks.filter((el) =>
+		el.querySelector(".shortcut-widget-box")
+	);
 	if (!visibleShortcuts.length) return;
 
 	for (let i = 0; i < visibleShortcuts.length; i++) {
@@ -89,7 +87,6 @@ function updateShortcutDividers(redactor) {
 		const next = visibleShortcuts[i + 1];
 		const divider = current.querySelector(".divider");
 		if (!divider) continue;
-
 
 		const isLastInRow = !next || Math.abs(next.offsetTop - current.offsetTop) > 10;
 		divider.classList.toggle("hidden", isLastInRow);
@@ -109,12 +106,10 @@ export function reflowWorkspaces() {
 		);
 		if (!blocks.length) return;
 
-
 		if (isWorkspaceEditMode(editor)) {
 			blocks.forEach((b) => b.classList.remove(HIDDEN_CLASS));
 			return;
 		}
-
 
 		const items = blocks.map((el) => ({
 			el,
@@ -128,14 +123,16 @@ export function reflowWorkspaces() {
 			}
 		}
 
-
 		for (let i = 0; i < items.length; i++) {
 			if (items[i].kind !== "header" || items[i].hide) continue;
 
 			let hasVisibleContent = false;
 			for (let j = i + 1; j < items.length; j++) {
 				if (items[j].kind === "header") break;
-				if ((items[j].kind === "widget" || items[j].kind === "paragraph") && !items[j].hide) {
+				if (
+					(items[j].kind === "widget" || items[j].kind === "paragraph") &&
+					!items[j].hide
+				) {
 					hasVisibleContent = true;
 					break;
 				}
@@ -144,7 +141,6 @@ export function reflowWorkspaces() {
 				items[i].hide = true;
 			}
 		}
-
 
 		let seenVisibleNonSpacer = false;
 		let prevWasVisibleSpacer = false;
@@ -170,7 +166,6 @@ export function reflowWorkspaces() {
 			}
 		}
 
-
 		for (const item of items) {
 			const hasClass = item.el.classList.contains(HIDDEN_CLASS);
 			if (item.hide && !hasClass) {
@@ -179,7 +174,6 @@ export function reflowWorkspaces() {
 				item.el.classList.remove(HIDDEN_CLASS);
 			}
 		}
-
 
 		updateShortcutDividers(redactor);
 	});
@@ -199,7 +193,6 @@ function scheduleReflow() {
 export function initWorkspaceReflow() {
 	if (initialized) return;
 	initialized = true;
-
 
 	const targetRoot = document.getElementById("body") || document.body;
 	if (targetRoot && typeof MutationObserver !== "undefined") {
@@ -233,7 +226,6 @@ export function initWorkspaceReflow() {
 		window.jQuery(document).on("page-change.custom_theme-ws", scheduleReflow);
 	}
 	window.addEventListener("resize", scheduleReflow, { passive: true });
-
 
 	scheduleReflow();
 }

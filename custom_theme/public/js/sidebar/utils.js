@@ -3,8 +3,8 @@ export function normalizeDeskPath(rawPath) {
 	let clean = rawPath.split("#")[0].split("?")[0].trim();
 	try {
 		clean = decodeURIComponent(clean);
-	} catch {
-
+	} catch (e) {
+		void e;
 	}
 	clean = clean.replace(/\/+$/, "");
 	if (clean === "/desk" || clean === "/app") return "/app";
@@ -13,7 +13,6 @@ export function normalizeDeskPath(rawPath) {
 	}
 	return clean.toLowerCase();
 }
-
 
 export function getRouteMatchScore(itemRoute, currentPath) {
 	if (!itemRoute || itemRoute.startsWith("http://") || itemRoute.startsWith("https://")) {
@@ -24,9 +23,10 @@ export function getRouteMatchScore(itemRoute, currentPath) {
 	if (!target || !current) return 0;
 
 	if (target === "/app") {
-		return current === "/app" || current === "/app/home" || current === "/app/desktop" ? 10 : 0;
+		return current === "/app" || current === "/app/home" || current === "/app/desktop"
+			? 10
+			: 0;
 	}
-
 
 	const candidates = [current];
 	const parts = current.split("/").filter(Boolean);
@@ -45,22 +45,18 @@ export function getRouteMatchScore(itemRoute, currentPath) {
 			continue;
 		}
 
-
 		if (cand === target + "/view/list" || target === cand + "/view/list") {
 			best = Math.max(best, target.length * 10 + 3);
 			continue;
 		}
 
-
 		if (cand.startsWith(target + "/")) {
-
 			best = Math.max(best, target.length * 10);
 		}
 	}
 
 	return best;
 }
-
 
 export function findBestActiveNodeId(items, currentPath) {
 	let bestId = null;
@@ -84,7 +80,6 @@ export function findBestActiveNodeId(items, currentPath) {
 	walk(items);
 	return bestId;
 }
-
 
 export function findAncestorIds(items, targetId) {
 	const ancestors = new Set();
@@ -110,7 +105,6 @@ export function findAncestorIds(items, targetId) {
 	return ancestors;
 }
 
-
 export function navigateTo(route, { openInNewTab = false } = {}) {
 	if (!route) return;
 
@@ -118,7 +112,6 @@ export function navigateTo(route, { openInNewTab = false } = {}) {
 		window.open(route, "_blank", "noopener,noreferrer");
 		return;
 	}
-
 
 	const isDeskPath = route.startsWith("/app") || route.startsWith("/desk");
 	if (isDeskPath && window.frappe && typeof frappe.set_route === "function") {
@@ -134,9 +127,7 @@ export function navigateTo(route, { openInNewTab = false } = {}) {
 	window.location.href = route;
 }
 
-
 export function openGlobalSearch() {
-
 	if (window.frappe?.app?.awesome_bar) {
 		const awesomeBar = frappe.app.awesome_bar;
 		if (typeof awesomeBar.is_open === "function" && awesomeBar.is_open()) {
@@ -159,7 +150,6 @@ export function openGlobalSearch() {
 	}
 }
 
-
 export function toggleNotifications() {
 	if (window.frappe?.ui?.sidebar_panels?.toggle) {
 		frappe.ui.sidebar_panels.toggle("notifications");
@@ -176,17 +166,19 @@ export function toggleNotifications() {
 	}
 }
 
-
 export function getCurrentTheme() {
 	const html = document.documentElement;
-	const attr = (html.getAttribute("data-theme") || html.getAttribute("data-theme-mode") || "").toLowerCase();
+	const attr = (
+		html.getAttribute("data-theme") ||
+		html.getAttribute("data-theme-mode") ||
+		""
+	).toLowerCase();
 	if (attr === "dark") return "dark";
 	if (attr === "automatic") {
 		return window.matchMedia?.("(prefers-color-scheme: dark)")?.matches ? "dark" : "light";
 	}
 	return "light";
 }
-
 
 export function toggleDeskTheme() {
 	const next = getCurrentTheme() === "dark" ? "light" : "dark";
@@ -197,8 +189,8 @@ export function toggleDeskTheme() {
 	if (window.frappe?.ui?.set_theme) {
 		try {
 			frappe.ui.set_theme();
-		} catch {
-
+		} catch (e) {
+			void e;
 		}
 	}
 
@@ -210,7 +202,6 @@ export function toggleDeskTheme() {
 	}
 	return next;
 }
-
 
 export function executeMenuAction(actionKey) {
 	switch (actionKey) {

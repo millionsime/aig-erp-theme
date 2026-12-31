@@ -9,7 +9,9 @@ function notifyLiveSidebar() {
 }
 
 function canEditSidebarNow() {
-	return Boolean(frappe.boot?.developer_mode && frappe.boot?.custom_theme?.user?.can_manage_sidebar);
+	return Boolean(
+		frappe.boot?.developer_mode && frappe.boot?.custom_theme?.user?.can_manage_sidebar
+	);
 }
 
 frappe.treeview_settings["SF Sidebar Item"] = {
@@ -17,8 +19,10 @@ frappe.treeview_settings["SF Sidebar Item"] = {
 	title: __("SF Sidebar Navigation"),
 	get_tree_root: false,
 	root_label: "Sidebar Navigation",
-	get_tree_nodes: "custom_theme.aig_custom_theme.doctype.sf_sidebar_item.sf_sidebar_item.get_children",
-	add_tree_node: "custom_theme.aig_custom_theme.doctype.sf_sidebar_item.sf_sidebar_item.add_node",
+	get_tree_nodes:
+		"custom_theme.aig_custom_theme.doctype.sf_sidebar_item.sf_sidebar_item.get_children",
+	add_tree_node:
+		"custom_theme.aig_custom_theme.doctype.sf_sidebar_item.sf_sidebar_item.add_node",
 	ignore_fields: ["parent_sf_sidebar_item"],
 	fields: [
 		{
@@ -73,7 +77,8 @@ frappe.treeview_settings["SF Sidebar Item"] = {
 			fieldtype: "Data",
 			fieldname: "url",
 			label: __("URL"),
-			depends_on: "eval:doc.item_type == 'Link' && ['URL', 'External Link'].includes(doc.link_type)",
+			depends_on:
+				"eval:doc.item_type == 'Link' && ['URL', 'External Link'].includes(doc.link_type)",
 		},
 		{
 			fieldtype: "Check",
@@ -108,11 +113,19 @@ frappe.treeview_settings["SF Sidebar Item"] = {
 								sort_order: values.sort_order,
 							})
 							.then(() => {
-								frappe.show_alert({ message: __("Order updated"), indicator: "green" });
+								frappe.show_alert({
+									message: __("Order updated"),
+									indicator: "green",
+								});
 								notifyLiveSidebar();
 
-								const tv = frappe.views?.trees?.["SF Sidebar Item"] || window.cur_tree;
-								if (tv?.tree && typeof tv.tree.load_children === "function" && tv.tree.root_node) {
+								const tv =
+									frappe.views?.trees?.["SF Sidebar Item"] || window.cur_tree;
+								if (
+									tv?.tree &&
+									typeof tv.tree.load_children === "function" &&
+									tv.tree.root_node
+								) {
 									tv.tree.root_node.loaded = false;
 									tv.tree.load_children(tv.tree.root_node, true);
 								} else if (tv && typeof tv.make_tree === "function") {

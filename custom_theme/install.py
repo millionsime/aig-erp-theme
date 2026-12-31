@@ -167,7 +167,14 @@ def create_default_sidebar_items(force: bool = False) -> int:
 		return name
 
 	add(label="Home", icon="home", sort_order=10, link_type="URL", url="/app")
-	add(label="To Do", icon="check-square", sort_order=20, link_type="DocType", link_to="ToDo", doc_view="List")
+	add(
+		label="To Do",
+		icon="check-square",
+		sort_order=20,
+		link_type="DocType",
+		link_to="ToDo",
+		doc_view="List",
+	)
 	add(
 		label="Calendar & Events",
 		icon="calendar",
@@ -176,7 +183,9 @@ def create_default_sidebar_items(force: bool = False) -> int:
 		link_to="Event",
 		doc_view="Calendar",
 	)
-	add(label="Notes", icon="sticky-note", sort_order=40, link_type="DocType", link_to="Note", doc_view="List")
+	add(
+		label="Notes", icon="sticky-note", sort_order=40, link_type="DocType", link_to="Note", doc_view="List"
+	)
 
 	if frappe.db.exists("DocType", "Sales Invoice"):
 		acc_folder = add(
@@ -256,9 +265,33 @@ def create_default_sidebar_items(force: bool = False) -> int:
 			sort_order=60,
 			link_type="None",
 		)
-		add(label="Customers", parent=sales_folder, icon="users", sort_order=10, link_type="DocType", link_to="Customer", doc_view="List")
-		add(label="Quotations", parent=sales_folder, icon="file-spreadsheet", sort_order=20, link_type="DocType", link_to="Quotation", doc_view="List")
-		add(label="Sales Orders", parent=sales_folder, icon="shopping-cart", sort_order=30, link_type="DocType", link_to="Sales Order", doc_view="List")
+		add(
+			label="Customers",
+			parent=sales_folder,
+			icon="users",
+			sort_order=10,
+			link_type="DocType",
+			link_to="Customer",
+			doc_view="List",
+		)
+		add(
+			label="Quotations",
+			parent=sales_folder,
+			icon="file-spreadsheet",
+			sort_order=20,
+			link_type="DocType",
+			link_to="Quotation",
+			doc_view="List",
+		)
+		add(
+			label="Sales Orders",
+			parent=sales_folder,
+			icon="shopping-cart",
+			sort_order=30,
+			link_type="DocType",
+			link_to="Sales Order",
+			doc_view="List",
+		)
 
 	if frappe.db.exists("DocType", "Item"):
 		stock_folder = add(
@@ -268,10 +301,42 @@ def create_default_sidebar_items(force: bool = False) -> int:
 			sort_order=70,
 			link_type="None",
 		)
-		add(label="Items", parent=stock_folder, icon="box", sort_order=10, link_type="DocType", link_to="Item", doc_view="List")
-		add(label="Warehouses", parent=stock_folder, icon="warehouse", sort_order=20, link_type="DocType", link_to="Warehouse", doc_view="Tree")
-		add(label="Purchase Orders", parent=stock_folder, icon="shopping-bag", sort_order=30, link_type="DocType", link_to="Purchase Order", doc_view="List")
-		add(label="Suppliers", parent=stock_folder, icon="truck", sort_order=40, link_type="DocType", link_to="Supplier", doc_view="List")
+		add(
+			label="Items",
+			parent=stock_folder,
+			icon="box",
+			sort_order=10,
+			link_type="DocType",
+			link_to="Item",
+			doc_view="List",
+		)
+		add(
+			label="Warehouses",
+			parent=stock_folder,
+			icon="warehouse",
+			sort_order=20,
+			link_type="DocType",
+			link_to="Warehouse",
+			doc_view="Tree",
+		)
+		add(
+			label="Purchase Orders",
+			parent=stock_folder,
+			icon="shopping-bag",
+			sort_order=30,
+			link_type="DocType",
+			link_to="Purchase Order",
+			doc_view="List",
+		)
+		add(
+			label="Suppliers",
+			parent=stock_folder,
+			icon="truck",
+			sort_order=40,
+			link_type="DocType",
+			link_to="Supplier",
+			doc_view="List",
+		)
 
 	if frappe.db.exists("DocType", "Employee"):
 		hr_folder = add(
@@ -281,10 +346,34 @@ def create_default_sidebar_items(force: bool = False) -> int:
 			sort_order=80,
 			link_type="None",
 		)
-		add(label="Employees", parent=hr_folder, icon="id-card", sort_order=10, link_type="DocType", link_to="Employee", doc_view="List")
-		add(label="Departments", parent=hr_folder, icon="building-2", sort_order=20, link_type="DocType", link_to="Department", doc_view="Tree")
+		add(
+			label="Employees",
+			parent=hr_folder,
+			icon="id-card",
+			sort_order=10,
+			link_type="DocType",
+			link_to="Employee",
+			doc_view="List",
+		)
+		add(
+			label="Departments",
+			parent=hr_folder,
+			icon="building-2",
+			sort_order=20,
+			link_type="DocType",
+			link_to="Department",
+			doc_view="Tree",
+		)
 		if frappe.db.exists("DocType", "Leave Application"):
-			add(label="Leave Applications", parent=hr_folder, icon="calendar-check", sort_order=30, link_type="DocType", link_to="Leave Application", doc_view="List")
+			add(
+				label="Leave Applications",
+				parent=hr_folder,
+				icon="calendar-check",
+				sort_order=30,
+				link_type="DocType",
+				link_to="Leave Application",
+				doc_view="List",
+			)
 
 	nav_mgmt = add(
 		label="Navigation & Theme",
@@ -334,9 +423,35 @@ def create_default_sidebar_items(force: bool = False) -> int:
 		link_type="None",
 		roles=["System Manager"],
 	)
-	add(label="Users", parent=access_mgmt, icon="users", sort_order=10, link_type="DocType", link_to="User", doc_view="List", roles=["System Manager"])
-	add(label="Roles", parent=access_mgmt, icon="key-round", sort_order=20, link_type="DocType", link_to="Role", doc_view="List", roles=["System Manager"])
-	add(label="Role Permissions", parent=access_mgmt, icon="lock", sort_order=30, link_type="Page", link_to="permission-manager", roles=["System Manager"])
+	add(
+		label="Users",
+		parent=access_mgmt,
+		icon="users",
+		sort_order=10,
+		link_type="DocType",
+		link_to="User",
+		doc_view="List",
+		roles=["System Manager"],
+	)
+	add(
+		label="Roles",
+		parent=access_mgmt,
+		icon="key-round",
+		sort_order=20,
+		link_type="DocType",
+		link_to="Role",
+		doc_view="List",
+		roles=["System Manager"],
+	)
+	add(
+		label="Role Permissions",
+		parent=access_mgmt,
+		icon="lock",
+		sort_order=30,
+		link_type="Page",
+		link_to="permission-manager",
+		roles=["System Manager"],
+	)
 
 	add(
 		label="System Settings",
