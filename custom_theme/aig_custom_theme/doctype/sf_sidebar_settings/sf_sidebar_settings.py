@@ -108,7 +108,9 @@ class SFSidebarSettings(Document):
 		for row in self.get("user_menu_items") or []:
 			if row.item_type in ("Route", "URL"):
 				if not row.route:
-					frappe.throw(_("Row {0}: Route / URL is required for type {1}.").format(row.idx, row.item_type))
+					frappe.throw(
+						_("Row {0}: Route / URL is required for type {1}.").format(row.idx, row.item_type)
+					)
 				test_url = row.route.replace("{user}", "user")
 				validate_safe_url(test_url, _("Row {0} Route / URL").format(row.idx))
 			elif row.item_type == "Action":
@@ -123,9 +125,17 @@ class SFSidebarSettings(Document):
 			return
 
 		before = self.get_doc_before_save()
-		old_roles = sorted({r.role for r in (before.get("restricted_editor_roles") or []) if r.role}) if before else []
+		old_roles = (
+			sorted({r.role for r in (before.get("restricted_editor_roles") or []) if r.role})
+			if before
+			else []
+		)
 		new_roles = sorted({r.role for r in (self.get("restricted_editor_roles") or []) if r.role})
-		old_users = sorted({u.user for u in (before.get("restricted_editor_users") or []) if u.user}) if before else []
+		old_users = (
+			sorted({u.user for u in (before.get("restricted_editor_users") or []) if u.user})
+			if before
+			else []
+		)
 		new_users = sorted({u.user for u in (self.get("restricted_editor_users") or []) if u.user})
 
 		if old_roles != new_roles or old_users != new_users:

@@ -16,7 +16,6 @@ frappe.listview_settings["SF Sidebar Item"] = {
 			frappe.set_route("Form", "SF Sidebar Settings");
 		});
 
-
 		if (typeof listview.refresh === "function") {
 			const origRefresh = listview.refresh.bind(listview);
 			listview.refresh = function (...args) {

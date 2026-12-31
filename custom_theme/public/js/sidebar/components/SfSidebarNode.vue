@@ -21,7 +21,7 @@
 			@drop-node="$emit('drop-node', $event)"
 			@drag-end="$emit('drag-end')"
 		/>
-</template>
+	</template>
 
 	<li v-else class="sf-sidebar-menu-item sf-relative sf-list-none" :data-node-id="node.id">
 		<div
@@ -123,7 +123,6 @@
 				@drop="onDrop"
 				@dragend="onDragEnd"
 			>
-
 				<a
 					v-if="node.route"
 					:href="node.route"
@@ -236,7 +235,7 @@
 					@drag-end="$emit('drag-end')"
 				/>
 			</ul>
-</template>
+		</template>
 	</li>
 </template>
 
@@ -277,13 +276,19 @@ const emit = defineEmits([
 
 const __ = (text) => (window.__ ? window.__(text) : text);
 
-const hasChildren = computed(() => Array.isArray(props.node.children) && props.node.children.length > 0);
+const hasChildren = computed(
+	() => Array.isArray(props.node.children) && props.node.children.length > 0
+);
 const isActive = computed(() => props.node.id === props.activeId);
 const hasActiveDescendant = computed(() => props.ancestorIds?.has?.(props.node.id) || false);
 
 const isBeingDragged = computed(() => props.dragState?.draggingId === props.node.id);
 const dropIndicatorClass = computed(() => {
-	if (!props.dragState || props.dragState.overId !== props.node.id || !props.dragState.position) {
+	if (
+		!props.dragState ||
+		props.dragState.overId !== props.node.id ||
+		!props.dragState.position
+	) {
 		return "";
 	}
 	return `sf-drop-${props.dragState.position}`;
@@ -295,7 +300,6 @@ const isNodeOpen = computed(() => {
 	}
 	return Boolean(props.node.default_open || hasActiveDescendant.value);
 });
-
 
 function onDragStart(e) {
 	if (!props.canManage || props.collapsed) {
@@ -348,7 +352,6 @@ function onDragEnd() {
 	if (!props.canManage) return;
 	emit("drag-end");
 }
-
 
 const railBtnRef = ref(null);
 const railHover = ref(false);

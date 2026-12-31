@@ -199,7 +199,9 @@ def _get_user_initials(full_name: str) -> str:
 	return (parts[0][0] + parts[-1][0]).upper()
 
 
-def _has_target_permission(link_type: str, link_to: str, user: str, user_roles: set[str], is_admin: bool) -> bool:
+def _has_target_permission(
+	link_type: str, link_to: str, user: str, user_roles: set[str], is_admin: bool
+) -> bool:
 	if is_admin:
 		return True
 	if not link_to:
@@ -218,16 +220,16 @@ def _has_target_permission(link_type: str, link_to: str, user: str, user_roles: 
 				return False
 			page_roles = {
 				r.role
-				for r in frappe.get_all("Has Role", filters={"parent": link_to, "parenttype": "Page"}, fields=["role"])
+				for r in frappe.get_all(
+					"Has Role", filters={"parent": link_to, "parenttype": "Page"}, fields=["role"]
+				)
 			}
 			if not page_roles:
 				return True
 			return bool(user_roles & page_roles)
 
 		if link_type == "Report":
-			report = frappe.db.get_value(
-				"Report", link_to, ["ref_doctype", "disabled"], as_dict=True
-			)
+			report = frappe.db.get_value("Report", link_to, ["ref_doctype", "disabled"], as_dict=True)
 			if not report or cint(report.disabled):
 				return False
 			if report.ref_doctype and not frappe.has_permission(report.ref_doctype, ptype="read", user=user):
@@ -248,9 +250,7 @@ def _has_target_permission(link_type: str, link_to: str, user: str, user_roles: 
 			return bool(frappe.has_permission("Dashboard", ptype="read", user=user))
 
 		if link_type == "Workspace":
-			ws = frappe.db.get_value(
-				"Workspace", link_to, ["public", "for_user", "is_hidden"], as_dict=True
-			)
+			ws = frappe.db.get_value("Workspace", link_to, ["public", "for_user", "is_hidden"], as_dict=True)
 			if not ws or cint(ws.is_hidden):
 				return False
 			if not cint(ws.public) and ws.for_user != user:
@@ -270,7 +270,9 @@ def _has_target_permission(link_type: str, link_to: str, user: str, user_roles: 
 	return True
 
 
-def _resolve_item_route(item: dict, single_doctypes: set[str], report_meta: dict[str, dict]) -> tuple[str | None, bool]:
+def _resolve_item_route(
+	item: dict, single_doctypes: set[str], report_meta: dict[str, dict]
+) -> tuple[str | None, bool]:
 	if item.get("item_type") != "Link":
 		return None, False
 
@@ -498,7 +500,9 @@ def _build_filtered_tree(user: str, user_roles: set[str], is_admin: bool) -> lis
 	return build_subtree(None, frozenset(), 0)
 
 
-def _get_user_menu_items(settings, user: str, user_roles: set[str], is_admin: bool, is_manager: bool) -> list[dict]:
+def _get_user_menu_items(
+	settings, user: str, user_roles: set[str], is_admin: bool, is_manager: bool
+) -> list[dict]:
 	from custom_theme.aig_custom_theme.doctype.sf_sidebar_settings.sf_sidebar_settings import (
 		get_default_user_menu_items,
 	)

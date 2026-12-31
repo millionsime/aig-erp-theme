@@ -3,9 +3,7 @@ module.exports = {
 	corePlugins: {
 		preflight: false,
 	},
-	content: [
-		"./custom_theme/public/js/**/*.{js,vue,ts}",
-	],
+	content: ["./custom_theme/public/js/**/*.{js,vue,ts}"],
 	theme: {
 		extend: {
 			colors: {

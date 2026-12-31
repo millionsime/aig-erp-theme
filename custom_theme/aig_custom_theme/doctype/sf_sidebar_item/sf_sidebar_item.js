@@ -1,9 +1,7 @@
 frappe.ui.form.on("SF Sidebar Item", {
 	setup(frm) {
 		frm.set_query("parent_sf_sidebar_item", () => {
-			const filters = [
-				["SF Sidebar Item", "item_type", "!=", "Divider"],
-			];
+			const filters = [["SF Sidebar Item", "item_type", "!=", "Divider"]];
 			if (!frm.is_new()) {
 				filters.push(["SF Sidebar Item", "name", "!=", frm.doc.name]);
 			}
@@ -26,7 +24,9 @@ frappe.ui.form.on("SF Sidebar Item", {
 			frm.dashboard.set_headline_alert(
 				frappe.boot?.developer_mode
 					? __("You are restricted from modifying Sidebar items.")
-					: __("Sidebar editing is disabled in production. Enable Developer Mode to customize the sidebar."),
+					: __(
+							"Sidebar editing is disabled in production. Enable Developer Mode to customize the sidebar."
+					  ),
 				"orange"
 			);
 		}
@@ -39,7 +39,10 @@ frappe.ui.form.on("SF Sidebar Item", {
 		} else if (frm.doc.item_type === "Divider") {
 			frm.set_value("is_group", 0);
 			frm.set_value("link_type", "None");
-		} else if (frm.doc.item_type === "Link" && (!frm.doc.link_type || frm.doc.link_type === "None")) {
+		} else if (
+			frm.doc.item_type === "Link" &&
+			(!frm.doc.link_type || frm.doc.link_type === "None")
+		) {
 			frm.set_value("link_type", frm.doc.is_group ? "None" : "DocType");
 		}
 	},
