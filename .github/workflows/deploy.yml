@@ -31,7 +31,8 @@ jobs:
             dc() { docker compose $CF --env-file .env "$@"; }
             SITE_NAME="$(grep -E "^SITE_NAME=" .env | cut -d= -f2- || true)"
             SITE_NAME="${SITE_NAME:-aigerp.duckdns.org}"
-            dc exec -T backend bench get-app --overwrite https://github.com/millionsime/aig-erp-theme.git --branch develop
+            dc exec -T backend rm -rf apps/aig-erp-theme
+            dc exec -T backend bench get-app --overwrite custom_theme https://github.com/millionsime/aig-erp-theme.git --branch develop
             dc exec -T backend bash -c "ls -1 apps > sites/apps.txt"
             if ! dc exec -T backend bench --site "$SITE_NAME" list-apps | awk "{print \$1}" | grep -qx custom_theme; then
               dc exec -T backend bench --site "$SITE_NAME" install-app custom_theme
