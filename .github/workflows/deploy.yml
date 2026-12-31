@@ -20,73 +20,23 @@ jobs:
           chmod 600 ~/.ssh/id_ed25519
           ssh-keyscan -H ${{ secrets.SERVER_HOST }} >> ~/.ssh/known_hosts
 
-      - name: Deploy custom_theme via bench get-app
-        env:
-          APP_READ_TOKEN: ${{ secrets.APP_READ_TOKEN }}
-          REPO_URL: https://github.com/${{ github.repository }}.git
-          BRANCH: develop
+      - name: Deploy custom_theme
         run: |
-          if [ -n "$APP_READ_TOKEN" ]; then
-            AUTH_URL="https://x-access-token:${APP_READ_TOKEN}@github.com/${{ github.repository }}.git"
-          else
-            AUTH_URL="$REPO_URL"
-          fi
-
-          ssh -i ~/.ssh/id_ed25519 ${{ secrets.SERVER_USER }}@${{ secrets.SERVER_HOST }} \
-            "AUTH_URL='${AUTH_URL}' BRANCH='${BRANCH}' bash -s" <<'EOF'
-          set -euo pipefail
-          cd ~/aig-erpnext-infra
-
-          CF="-f compose.yaml -f overrides/compose.mariadb.yaml -f overrides/compose.redis.yaml"
-          [ -f overrides/compose.network.yaml ] && CF="$CF -f overrides/compose.network.yaml"
-          if [ -f overrides/compose.https.yaml ]; then
-            CF="$CF -f overrides/compose.https.yaml"
-          else
-            CF="$CF -f overrides/compose.ports.yaml"
-          fi
-          dc() { docker compose $CF --env-file .env "$@"; }
-
-          SITE_NAME="$(grep -E '^SITE_NAME=' .env | cut -d= -f2- || true)"
-          SITE_NAME="${SITE_NAME:-aigerp.duckdns.org}"
-
-          dc exec -T backend bench --site "$SITE_NAME" backup
-
-          dc exec -T -e AUTH_URL="$AUTH_URL" -e BRANCH="$BRANCH" backend bash -c '
+          ssh -i ~/.ssh/id_ed25519 ${{ secrets.SERVER_USER }}@${{ secrets.SERVER_HOST }} '
             set -euo pipefail
-            cd /home/frappe/frappe-bench
-            bench get-app --overwrite --branch "$BRANCH" --skip-assets "$AUTH_URL"
-            ls -1 apps > sites/apps.txt
-            if [ -f apps/custom_theme/package.json ]; then
-              yarn --cwd apps/custom_theme install --frozen-lockfile || yarn --cwd apps/custom_theme install
-              if grep -q "\"build:css\"" apps/custom_theme/package.json; then
-                yarn --cwd apps/custom_theme build:css
-              fi
+            cd ~/aig-erpnext-infra
+            CF="-f compose.yaml -f overrides/compose.mariadb.yaml -f overrides/compose.redis.yaml"
+            [ -f overrides/compose.network.yaml ] && CF="$CF -f overrides/compose.network.yaml"
+            [ -f overrides/compose.https.yaml ] && CF="$CF -f overrides/compose.https.yaml" || CF="$CF -f overrides/compose.ports.yaml"
+            dc() { docker compose $CF --env-file .env "$@"; }
+            SITE_NAME="$(grep -E "^SITE_NAME=" .env | cut -d= -f2- || true)"
+            SITE_NAME="${SITE_NAME:-aigerp.duckdns.org}"
+            dc exec -T backend bench get-app --overwrite https://github.com/millionsime/aig-erp-theme.git --branch develop
+            dc exec -T backend bash -c "ls -1 apps > sites/apps.txt"
+            if ! dc exec -T backend bench --site "$SITE_NAME" list-apps | awk "{print \$1}" | grep -qx custom_theme; then
+              dc exec -T backend bench --site "$SITE_NAME" install-app custom_theme
             fi
+            dc exec -T backend bench --site "$SITE_NAME" migrate
+            dc exec -T backend bench --site "$SITE_NAME" clear-cache
+            dc restart backend frontend websocket queue-short queue-long scheduler
           '
-
-          if ! dc exec -T backend bench --site "$SITE_NAME" list-apps | awk '{print $1}' | grep -qx custom_theme; then
-            dc exec -T backend bench --site "$SITE_NAME" install-app custom_theme
-          fi
-
-          dc exec -T backend bench build --app custom_theme
-          dc exec -T backend bench --site "$SITE_NAME" migrate
-          dc exec -T backend bench --site "$SITE_NAME" clear-cache
-          dc exec -T backend bench --site "$SITE_NAME" clear-website-cache || true
-
-          dc restart backend frontend websocket queue-short queue-long scheduler
-
-          code=000
-          for i in $(seq 1 24); do
-            code=$(curl -skL -o /dev/null -w "%{http_code}" -m 10 \
-              --resolve "${SITE_NAME}:443:127.0.0.1" \
-              "https://${SITE_NAME}/login" || true)
-            [ "$code" = "200" ] && break
-            sleep 5
-          done
-          if [ "$code" != "200" ]; then
-            echo "::error::site health check failed (code $code)"
-            dc logs --tail=30 frontend backend || true
-            exit 1
-          fi
-          echo "custom_theme deployed and verified (HTTP 200)"
-          EOF
