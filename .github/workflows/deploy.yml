@@ -34,14 +34,14 @@ jobs:
             dc exec -T backend bash -c "
               set -euo pipefail
               cd /home/frappe/frappe-bench
-              rm -rf apps/aig-erp-theme apps/custom_theme.bak
-              [ -d apps/custom_theme ] && mv apps/custom_theme apps/custom_theme.bak
+              rm -rf apps/aig-erp-theme apps/custom_theme.bak /tmp/custom_theme.bak
+              [ -d apps/custom_theme ] && mv apps/custom_theme /tmp/custom_theme.bak
               if ! bench get-app --overwrite https://github.com/millionsime/aig-erp-theme.git --branch develop; then
                 rm -rf apps/aig-erp-theme apps/custom_theme
-                [ -d apps/custom_theme.bak ] && mv apps/custom_theme.bak apps/custom_theme
+                [ -d /tmp/custom_theme.bak ] && mv /tmp/custom_theme.bak apps/custom_theme
                 exit 1
               fi
-              rm -rf apps/custom_theme.bak
+              rm -rf /tmp/custom_theme.bak
               ls -1 apps > sites/apps.txt
             "
             if ! dc exec -T backend bench --site "$SITE_NAME" list-apps | awk "{print \$1}" | grep -qx custom_theme; then
