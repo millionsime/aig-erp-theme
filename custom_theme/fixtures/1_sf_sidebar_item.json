@@ -225,7 +225,7 @@
  {
   "allowed_roles": [
    {
-    "role": "Sales Clerk"
+    "role": "AIG Sales Clerk"
    }
   ],
   "allowed_users": [],
@@ -242,7 +242,7 @@
   "label": "Point of Sale",
   "link_to": "point-of-sale",
   "link_type": "Page",
-  "modified": "2026-12-25 20:49:00.097049",
+  "modified": "2026-12-31 11:00:00.000000",
   "name": "SFNAV-00080",
   "old_parent": "",
   "open_in_new_tab": 0,
