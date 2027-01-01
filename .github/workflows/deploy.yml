@@ -5,6 +5,9 @@ on:
     branches: [develop]
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 concurrency:
   group: deploy-custom-theme-${{ github.ref }}
   cancel-in-progress: false
@@ -21,33 +24,51 @@ jobs:
           ssh-keyscan -H ${{ secrets.SERVER_HOST }} >> ~/.ssh/known_hosts
 
       - name: Deploy custom_theme
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          ssh -i ~/.ssh/id_ed25519 ${{ secrets.SERVER_USER }}@${{ secrets.SERVER_HOST }} '
-            set -euo pipefail
-            cd ~/aig-erpnext-infra
-            CF="-f compose.yaml -f overrides/compose.mariadb.yaml -f overrides/compose.redis.yaml"
-            [ -f overrides/compose.network.yaml ] && CF="$CF -f overrides/compose.network.yaml"
-            [ -f overrides/compose.https.yaml ] && CF="$CF -f overrides/compose.https.yaml" || CF="$CF -f overrides/compose.ports.yaml"
-            dc() { docker compose $CF --env-file .env "$@"; }
-            SITE_NAME="$(grep -E "^SITE_NAME=" .env | cut -d= -f2- || true)"
-            SITE_NAME="${SITE_NAME:-aigerp.duckdns.org}"
-            dc exec -T backend bash -c "
+          AUTH_B64="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 | tr -d '\n')"
+          echo "::add-mask::$AUTH_B64"
+          ssh -i ~/.ssh/id_ed25519 ${{ secrets.SERVER_USER }}@${{ secrets.SERVER_HOST }} "bash -s -- '$AUTH_B64'" <<'REMOTE_EOF'
+          set -euo pipefail
+          AUTH_B64="$1"
+          cd ~/aig-erpnext-infra
+          CF="-f compose.yaml -f overrides/compose.mariadb.yaml -f overrides/compose.redis.yaml"
+          [ -f overrides/compose.network.yaml ] && CF="$CF -f overrides/compose.network.yaml"
+          [ -f overrides/compose.https.yaml ] && CF="$CF -f overrides/compose.https.yaml" || CF="$CF -f overrides/compose.ports.yaml"
+          dc() { docker compose $CF --env-file .env "$@"; }
+          SITE_NAME="$(grep -E "^SITE_NAME=" .env | cut -d= -f2- || true)"
+          SITE_NAME="${SITE_NAME:-aigerp.duckdns.org}"
+          dc exec -T \
+            -e GIT_TERMINAL_PROMPT=0 \
+            -e GIT_CONFIG_COUNT=1 \
+            -e GIT_CONFIG_KEY_0="http.https://github.com/.extraheader" \
+            -e GIT_CONFIG_VALUE_0="AUTHORIZATION: basic ${AUTH_B64}" \
+            backend bash -c '
               set -euo pipefail
               cd /home/frappe/frappe-bench
               rm -rf apps/aig-erp-theme apps/custom_theme.bak /tmp/custom_theme.bak
-              [ -d apps/custom_theme ] && mv apps/custom_theme /tmp/custom_theme.bak
+              if [ -d apps/custom_theme ]; then
+                mv apps/custom_theme /tmp/custom_theme.bak
+              fi
               if ! bench get-app --overwrite https://github.com/millionsime/aig-erp-theme.git --branch develop; then
                 rm -rf apps/aig-erp-theme apps/custom_theme
-                [ -d /tmp/custom_theme.bak ] && mv /tmp/custom_theme.bak apps/custom_theme
+                if [ -d /tmp/custom_theme.bak ]; then
+                  mv /tmp/custom_theme.bak apps/custom_theme
+                fi
                 exit 1
               fi
               rm -rf /tmp/custom_theme.bak
-              ls -1 apps > sites/apps.txt
-            "
-            if ! dc exec -T backend bench --site "$SITE_NAME" list-apps | awk "{print \$1}" | grep -qx custom_theme; then
-              dc exec -T backend bench --site "$SITE_NAME" install-app custom_theme
-            fi
-            dc exec -T backend bench --site "$SITE_NAME" migrate
-            dc exec -T backend bench --site "$SITE_NAME" clear-cache
-            dc restart backend frontend websocket queue-short queue-long scheduler
-          '
+              if [ -f sites/apps.txt ]; then
+                grep -vxE "(aig-erp-theme|custom_theme\.bak|)" sites/apps.txt > /tmp/apps.txt.new || true
+                mv /tmp/apps.txt.new sites/apps.txt
+              fi
+              grep -qx custom_theme sites/apps.txt || echo custom_theme >> sites/apps.txt
+            '
+          if ! dc exec -T backend bench --site "$SITE_NAME" list-apps | awk '{print $1}' | grep -qx custom_theme; then
+            dc exec -T backend bench --site "$SITE_NAME" install-app custom_theme
+          fi
+          dc exec -T backend bench --site "$SITE_NAME" migrate
+          dc exec -T backend bench --site "$SITE_NAME" clear-cache
+          dc restart backend frontend websocket queue-short queue-long scheduler
+          REMOTE_EOF
