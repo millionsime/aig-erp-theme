@@ -7,13 +7,180 @@ on:
 
 permissions:
   contents: read
+  pull-requests: read
 
 concurrency:
   group: deploy-custom-theme-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
+  verify-deploy-gate:
+    name: Verify Merge & PR Checklist
+    runs-on: ubuntu-latest
+    env:
+      ALLOWED_MERGER: ${{ vars.ALLOWED_MERGER || 'millionsime' }}
+    steps:
+      - name: Verify authorized merger and PR checklist
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const { owner, repo } = context.repo;
+            const allowedMerger = (process.env.ALLOWED_MERGER || "").trim().toLowerCase();
+
+            if (!allowedMerger) {
+              core.setFailed("ALLOWED_MERGER is not configured.");
+              return;
+            }
+
+            if (context.ref !== "refs/heads/develop") {
+              core.setFailed(`Deployment blocked: only refs/heads/develop can be deployed (got ${context.ref}).`);
+              return;
+            }
+
+            const actor = (context.actor || "").toLowerCase();
+            if (actor !== allowedMerger) {
+              core.setFailed(`Deployment blocked: only @${allowedMerger} may initiate deployment (triggered by @${context.actor}).`);
+              return;
+            }
+
+            const normalize = (text) => text.replace(/\s+/g, " ").trim();
+
+            const extractTemplateItems = (content) => {
+              const items = [];
+              for (const line of content.replace(/\r\n/g, "\n").split("\n")) {
+                const match = line.match(/^\s*[-*]\s*\[\s*\]\s+(.+?)\s*$/);
+                if (match) items.push(normalize(match[1]));
+              }
+              return items;
+            };
+
+            const validateBody = (body, requiredItems) => {
+              const checked = new Set();
+              const unchecked = [];
+              for (const line of (body || "").replace(/\r\n/g, "\n").split("\n")) {
+                const match = line.match(/^\s*[-*]\s*\[([xX ])\]\s+(.+?)\s*$/);
+                if (!match) continue;
+                const text = normalize(match[2]);
+                if (match[1].toLowerCase() === "x") {
+                  checked.add(text);
+                } else {
+                  unchecked.push(text);
+                }
+              }
+              const missingOrUnchecked = requiredItems.filter((item) => !checked.has(item));
+              return { missingOrUnchecked, unchecked };
+            };
+
+            const loadTemplate = async (baseSha, headSha) => {
+              const path = ".github/pull_request_template.md";
+              for (const ref of [baseSha, headSha]) {
+                try {
+                  const { data } = await github.rest.repos.getContent({ owner, repo, path, ref });
+                  if (data && data.content) {
+                    return Buffer.from(data.content, "base64").toString("utf8");
+                  }
+                } catch (err) {
+                  if (err.status !== 404) throw err;
+                }
+              }
+              return null;
+            };
+
+            const findMergedPr = async (sha) => {
+              for (let attempt = 0; attempt < 3; attempt++) {
+                const assoc = await github.rest.repos.listPullRequestsAssociatedWithCommit({
+                  owner,
+                  repo,
+                  commit_sha: sha,
+                });
+                const merged = assoc.data.filter((p) => p.base?.ref === "develop" && Boolean(p.merged_at));
+                if (merged.length > 0) {
+                  const exact = merged.find((p) => p.merge_commit_sha === sha);
+                  if (exact) return exact;
+                  merged.sort((a, b) => new Date(b.merged_at) - new Date(a.merged_at));
+                  return merged[0];
+                }
+
+                const recent = await github.rest.pulls.list({
+                  owner,
+                  repo,
+                  state: "closed",
+                  base: "develop",
+                  sort: "updated",
+                  direction: "desc",
+                  per_page: 20,
+                });
+                const byMergeSha = recent.data.find((p) => Boolean(p.merged_at) && p.merge_commit_sha === sha);
+                if (byMergeSha) return byMergeSha;
+
+                if (attempt < 2) {
+                  await new Promise((resolve) => setTimeout(resolve, 3000));
+                }
+              }
+              return null;
+            };
+
+            const matched = await findMergedPr(context.sha);
+            if (!matched) {
+              core.setFailed(`Deployment blocked: commit ${context.sha} was not merged via a Pull Request into develop. Direct pushes cannot trigger deployment.`);
+              return;
+            }
+
+            const { data: pr } = await github.rest.pulls.get({
+              owner,
+              repo,
+              pull_number: matched.number,
+            });
+
+            if (!pr.merged || pr.base?.ref !== "develop") {
+              core.setFailed(`Deployment blocked: PR #${pr.number} is not merged into develop.`);
+              return;
+            }
+
+            const mergedBy = (pr.merged_by?.login || "").toLowerCase();
+            if (mergedBy !== allowedMerger) {
+              core.setFailed(`Deployment blocked: PR #${pr.number} was merged by @${pr.merged_by?.login || "unknown"}. Only PRs merged by @${allowedMerger} can trigger deployment.`);
+              return;
+            }
+
+            const template = await loadTemplate(pr.base.sha, context.sha);
+            if (!template) {
+              core.setFailed("Deployment blocked: .github/pull_request_template.md not found.");
+              return;
+            }
+
+            const requiredItems = extractTemplateItems(template);
+            if (requiredItems.length === 0) {
+              core.setFailed("Deployment blocked: no checklist items found in .github/pull_request_template.md.");
+              return;
+            }
+
+            const { missingOrUnchecked, unchecked } = validateBody(pr.body, requiredItems);
+            const errors = [];
+            if (missingOrUnchecked.length > 0) {
+              errors.push(
+                `PR #${pr.number} is missing or has unchecked required checklist items:\n` +
+                  missingOrUnchecked.map((item) => `- [ ] ${item}`).join("\n")
+              );
+            }
+            const extraUnchecked = unchecked.filter((item) => !missingOrUnchecked.includes(item));
+            if (extraUnchecked.length > 0) {
+              errors.push(
+                `PR #${pr.number} still has unchecked items:\n` +
+                  extraUnchecked.map((item) => `- [ ] ${item}`).join("\n")
+              );
+            }
+
+            if (errors.length > 0) {
+              core.setFailed("Deployment blocked:\n\n" + errors.join("\n\n"));
+              return;
+            }
+
+            core.info(`Deploy gate passed: PR #${pr.number} merged into develop by @${pr.merged_by.login} with all ${requiredItems.length} checklist items checked.`);
+
   deploy:
+    name: Deploy custom_theme
+    needs: verify-deploy-gate
     runs-on: ubuntu-latest
     steps:
       - name: Setup SSH
